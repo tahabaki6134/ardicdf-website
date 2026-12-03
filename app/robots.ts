@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       // Their metadata/headers and exclusion from the sitemap remain in place.
       disallow: process.env.VERCEL_ENV === "preview" ? ["/"] : ["/api/"]
     },
-    sitemap: siteOrigin + "/sitemap.xml"
+    sitemap: process.env.VERCEL_ENV === "preview" ? undefined : [siteOrigin + "/sitemap.xml", siteOrigin + "/portfolio-images.xml"]
   };
 }

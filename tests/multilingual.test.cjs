@@ -314,9 +314,12 @@ test('new collections preserve localized enquiry context and include all supplie
   for(let i=1;i<=4;i++)for(const extension of ['mp4','webp'])assert.ok(fs.existsSync(path.join(root,`public/works/astronaut-monkey-mascot/detail-${i}.${extension}`)));
 });
 
-test('both relief cases have localized image captions, canonicals and sitemap image entries', () => {
+test('both relief cases have localized image captions, canonicals and sitemap image entries', async () => {
   const sitemap = require('../app/sitemap.ts').default();
   const { galleryImages } = require('../lib/photo-gallery.ts');
+  const imageSitemap = await require('../app/portfolio-images.xml/route.ts').GET().text();
+  const robots = require('../app/robots.ts').default;
+  assert.ok(robots().sitemap.includes(siteOrigin + '/portfolio-images.xml'));
   const ids = ['plaster-wall-relief', 'xps-topographic-relief'];
   for (const locale of locales) {
     for (const id of ids) {
@@ -330,7 +333,9 @@ test('both relief cases have localized image captions, canonicals and sitemap im
       assert.ok(copy.gallery.every(photo => photo.alt.trim() && photo.caption.trim()));
       assert.ok(copy.facts.length >= 2);
       const entry = sitemap.find(item => item.url === siteOrigin + pathname);
-      assert.deepEqual(entry.images, project.gallery.map(item => siteOrigin + item.src));
+      assert.ok(entry);
+      const expectedImages = project.gallery.map(item => '<image:image><image:loc>' + siteOrigin + item.src + '</image:loc></image:image>').join('');
+      assert.ok(imageSitemap.includes('<url><loc>' + entry.url + '</loc>' + expectedImages + '</url>'));
       for (const { src } of project.gallery) {
         assert.ok(fs.existsSync(path.join(root, 'public', src)));
         assert.ok(galleryImages(locale).some(item => item.src === src && item.href === pathname));
