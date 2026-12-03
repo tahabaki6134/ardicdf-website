@@ -19,6 +19,38 @@ export type Project = {
 // client names, materials or delivery claims without a verified project record.
 export const projects: Project[] = [
   {
+    id: "plaster-wall-relief",
+    title: "Sculptural plaster wall relief",
+    category: "Architectural decor",
+    image: "/works/plaster-wall-relief/sculpted-plaster-wall-relief.webp",
+    gallery: [
+      { src: "/works/plaster-wall-relief/sculpted-plaster-wall-relief.webp", width: 1536, height: 864 },
+      { src: "/works/plaster-wall-relief/plaster-relief-interior-view.webp", width: 1536, height: 864 }
+    ],
+    alt: "Sculpted face in profile and flowing wave textures on the plaster wall",
+    description: "Custom plaster wall relief with a sculpted face and wave textures.",
+    details: ["A three-dimensional face and a wave pattern form a continuous interior composition."],
+    briefChecklist: ["Wall dimensions and material", "Relief artwork and finish", "Lighting and installation location"],
+    industries: ["hospitality-architectural-decor"],
+    services: [{ label: "Integrated project fabrication", href: "/fabrication" }]
+  },
+  {
+    id: "xps-topographic-relief",
+    title: "XPS topographic map relief panel",
+    category: "Architectural decor",
+    image: "/works/xps-topographic-relief/xps-topographic-relief-panel.webp",
+    gallery: [
+      { src: "/works/xps-topographic-relief/xps-topographic-relief-panel.webp", width: 1536, height: 864 },
+      { src: "/works/xps-topographic-relief/xps-map-relief-oblique-view.webp", width: 1536, height: 864 }
+    ],
+    alt: "XPS relief map panel with Aurdalsstua lettering and raised terrain",
+    description: "A custom XPS topographic relief for Aurdalsstua in Norway.",
+    details: ["The panel combines raised topography, buildings, trees and lettering."],
+    briefChecklist: ["Map data and panel dimensions", "Fine details and finish", "Mounting surface and delivery location"],
+    industries: ["hospitality-architectural-decor"],
+    services: [{ label: "EPS and XPS foam fabrication", href: "/manufacturing/eps-xps-foam" }]
+  },
+  {
     id: "astronaut-monkey-mascot",
     title: "Astronaut monkey mascot",
     category: "Sculpture & characters",
