@@ -108,7 +108,7 @@ test('canonical URLs and reciprocal language alternates resolve to equivalent pa
     assert.equal(meta.alternates.languages['x-default'],siteOrigin+pagePath('en',page));
     assert.ok(meta.title&&meta.description);
   }
-  assert.equal(urls.size,270);
+  assert.equal(urls.size,282);
   for(const m of manufacturingMethods) {
     assert.equal(pagePath('tr',{kind:'method',id:m.id}),'/tr'+methodPath(m,'tr'));
     assert.equal(pagePath('en',{kind:'method',id:m.id}),'/en'+methodPath(m,'en'));
@@ -156,7 +156,7 @@ test('sitemap URLs are final and indexable; utility pages retain readable noinde
   const robots=require('../app/robots.ts').default;
   process.env.VERCEL_ENV='production';
   const entries=sitemap();
-  assert.equal(entries.length,264);
+  assert.equal(entries.length,276);
   const urls=new Set(entries.map(entry=>entry.url));
   assert.equal(urls.size,entries.length);
   for(const entry of entries) {
@@ -312,4 +312,29 @@ test('new collections preserve localized enquiry context and include all supplie
     }
   }
   for(let i=1;i<=4;i++)for(const extension of ['mp4','webp'])assert.ok(fs.existsSync(path.join(root,`public/works/astronaut-monkey-mascot/detail-${i}.${extension}`)));
+});
+
+test('both relief cases have localized image captions, canonicals and sitemap image entries', () => {
+  const sitemap = require('../app/sitemap.ts').default();
+  const { galleryImages } = require('../lib/photo-gallery.ts');
+  const ids = ['plaster-wall-relief', 'xps-topographic-relief'];
+  for (const locale of locales) {
+    for (const id of ids) {
+      const project = getProject(id);
+      const copy = localizedContent(locale).projects[id];
+      const page = { kind: 'project', id };
+      const pathname = pagePath(locale, page);
+      assert.deepEqual(resolvePage(locale, pathname.split('/').slice(2)), page);
+      assert.equal(pageMetadata(locale, page).alternates.canonical, siteOrigin + pathname);
+      assert.equal(copy.gallery.length, 2);
+      assert.ok(copy.gallery.every(photo => photo.alt.trim() && photo.caption.trim()));
+      assert.ok(copy.facts.length >= 2);
+      const entry = sitemap.find(item => item.url === siteOrigin + pathname);
+      assert.deepEqual(entry.images, project.gallery.map(item => siteOrigin + item.src));
+      for (const { src } of project.gallery) {
+        assert.ok(fs.existsSync(path.join(root, 'public', src)));
+        assert.ok(galleryImages(locale).some(item => item.src === src && item.href === pathname));
+      }
+    }
+  }
 });

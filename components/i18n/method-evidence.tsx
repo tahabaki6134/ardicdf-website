@@ -20,14 +20,18 @@ export function MethodEvidence({ locale, t, id }: { locale: Locale; t: Dictionar
   const page = evidence[id];
   if (!page) return null;
   const content = localizedContent(locale);
-  const archive = page.kind === "archive" ? portfolioCategories.find(item => item.slug === page.id)! : undefined;
-  const title = archive ? content.archives[archive.slug].title : content.projects[page.id!].title;
-  const image = archive ? archive.coverImage || getPortfolioImageSrc(archive.images[0]) : getProject(page.id!)!.image;
+  const examples: Page[] = id === "foam" ? [page, { kind: "project", id: "xps-topographic-relief" }] : [page];
   return <section className="mt-12 border-t border-ink/15 pt-8">
     <h2 className="font-display text-3xl">{t.related_title}</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-ink/70">{t.related_intro}</p>
-    <Link href={pagePath(locale, page)} className="mt-5 grid max-w-3xl items-center gap-5 border border-ink/15 bg-white p-4 sm:grid-cols-[200px_1fr]">
-      <div className="relative aspect-[16/10]"><Image src={image} alt={title} fill sizes="(min-width:640px) 200px, 90vw" className="object-cover" /></div>
-      <h3 className="font-display text-2xl">{title} <span aria-hidden="true">↗</span></h3>
-    </Link>
+    {examples.map(example => {
+      const archive = example.kind === "archive" ? portfolioCategories.find(item => item.slug === example.id)! : undefined;
+      const copy = archive ? undefined : content.projects[example.id!];
+      const title = archive ? content.archives[archive.slug].title : copy!.title;
+      const image = archive ? archive.coverImage || getPortfolioImageSrc(archive.images[0]) : getProject(example.id!)!.image;
+      return <Link key={example.id} href={pagePath(locale, example)} className="mt-5 grid max-w-3xl items-center gap-5 border border-ink/15 bg-white p-4 sm:grid-cols-[200px_1fr]">
+        <div className="relative aspect-[16/10]"><Image src={image} alt={copy?.gallery?.[0]?.alt || title} fill sizes="(min-width:640px) 200px, 90vw" className="object-cover" /></div>
+        <h3 className="font-display text-2xl">{title} <span aria-hidden="true">↗</span></h3>
+      </Link>;
+    })}
   </section>;
 }
