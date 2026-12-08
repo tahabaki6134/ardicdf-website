@@ -108,7 +108,7 @@ test('canonical URLs and reciprocal language alternates resolve to equivalent pa
     assert.equal(meta.alternates.languages['x-default'],siteOrigin+pagePath('en',page));
     assert.ok(meta.title&&meta.description);
   }
-  assert.equal(urls.size,282);
+  assert.equal(urls.size,288);
   for(const m of manufacturingMethods) {
     assert.equal(pagePath('tr',{kind:'method',id:m.id}),'/tr'+methodPath(m,'tr'));
     assert.equal(pagePath('en',{kind:'method',id:m.id}),'/en'+methodPath(m,'en'));
@@ -156,7 +156,7 @@ test('sitemap URLs are final and indexable; utility pages retain readable noinde
   const robots=require('../app/robots.ts').default;
   process.env.VERCEL_ENV='production';
   const entries=sitemap();
-  assert.equal(entries.length,276);
+  assert.equal(entries.length,282);
   const urls=new Set(entries.map(entry=>entry.url));
   assert.equal(urls.size,entries.length);
   for(const entry of entries) {
@@ -341,5 +341,32 @@ test('both relief cases have localized image captions, canonicals and sitemap im
         assert.ok(galleryImages(locale).some(item => item.src === src && item.href === pathname));
       }
     }
+  }
+});
+
+test('fiberglass sculpture offering is crawlable in each locale and keeps old sector redirects', () => {
+  const {fiberglassSculptureId}=require('../lib/i18n/routes.ts');
+  const {visibilityCopy}=require('../lib/i18n/visibility-services.ts');
+  const sitemap=require('../app/sitemap.ts').default();
+  const page={kind:'service',id:fiberglassSculptureId};
+  for(const locale of locales) {
+    const url=pagePath(locale,page);
+    assert.deepEqual(parsePublicPath(url).page,page);
+    assert.equal(pageMetadata(locale,page).description,visibilityCopy[locale].desc);
+    assert.ok(sitemap.some(item=>item.url===siteOrigin+url && item.lastModified==='2026-12-08'));
+    const current=middleware(new NextRequest(siteOrigin+url));
+    assert.equal(current.status,200);
+    assert.equal(current.headers.get('x-middleware-next'),'1');
+    const content=visibilityCopy[locale];
+    assert.ok(content.copy.length===3&&content.sc.length===2&&content.th.length===2&&content.rel.length>40);
+  }
+  for(const [from,to] of [
+    ['/services/scenic-fabrication','/en/industries/events-exhibitions'],
+    ['/en/services/themed-environment-fabrication','/en/industries/museums-themed-attractions'],
+    ['/services/fiberglass-sculpture','/en/services/fiberglass-sculpture']
+  ]) {
+    const redirected=middleware(new NextRequest(siteOrigin+from));
+    assert.equal(redirected.status,308);
+    assert.equal(redirected.headers.get('location'),siteOrigin+to);
   }
 });

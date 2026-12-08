@@ -9,6 +9,7 @@ const manufacturingMethods = [
  { id: "wood", slug: { tr: "ahsap-cnc", en: "wood-cnc" } }
 ];
 export const routeMethodIds = [...manufacturingMethods.map(m => m.id), "cnc"];
+export const fiberglassSculptureId = "fiberglass-sculpture";
 import { reliefProjectIds } from "./relief-projects";
 const projectIds = [...reliefProjectIds, "astronaut-monkey-mascot", "epoxy-wood-collection", "sculptural-reception-interior", "farmasi-boss-trip", "modular-artificial-rock-concert-environment", "cosmetic-bottle-display-props", "giant-burger-display-prop", "classical-decorative-columns", "ornamental-elephant-sculpture", "decorative-entrance-arch"];
 const archiveIds = ["safari-experiences", "sculptures-characters", "artificial-rock-organic-forms", "historical-thematic-environments", "cnc-manufacturing-processes", "molds-composite-production", "commercial-brand-installations"];
@@ -16,12 +17,13 @@ const industryIds = ["retail-brand-activations", "events-exhibitions", "museums-
 import { locales, prefix, homePath, isLocale, type Locale } from "./locales";
 import { countryPages } from "./country-pages";
 
-export type Page = { kind: "home" | "gallery" | "services" | "compare" | "works" | "about" | "workshop" | "contact" | "privacy" | "concepts" | "planning" | "industries" | "selection" | "method" | "project" | "archive" | "industry" | "country"; id?: string };
+export type Page = { kind: "home" | "gallery" | "services" | "compare" | "works" | "about" | "workshop" | "contact" | "privacy" | "concepts" | "planning" | "industries" | "selection" | "method" | "service" | "project" | "archive" | "industry" | "country"; id?: string };
 export const staticPages: Page["kind"][] = ["home", "gallery", "services", "compare", "works", "about", "workshop", "contact", "privacy", "concepts", "planning", "industries", "selection"];
 const staticSegments: Record<string, string> = { home: "", gallery: "gallery", services: "services", compare: "compare", works: "works", about: "about", workshop: "fabrication", contact: "contact", privacy: "privacy", concepts: "concepts", planning: "planning", industries: "industries", selection: "project-selection" };
 export const allPages: Page[] = [
   ...staticPages.map(kind => ({ kind })),
   ...[...manufacturingMethods.map(m => m.id), "cnc"].map(id => ({ kind: "method" as const, id })),
+  { kind: "service", id: fiberglassSculptureId },
   ...projectIds.map(id => ({ kind: "project" as const, id })),
   ...archiveIds.map(id => ({ kind: "archive" as const, id })),
   ...industryIds.map(id => ({ kind: "industry" as const, id })),
@@ -34,6 +36,7 @@ export function pagePath(locale: Locale, page: Page) {
     const method = manufacturingMethods.find(m => m.id === page.id);
     segment = `${locale === "tr" ? "imalat" : "manufacturing"}/${page.id === "cnc" ? "cnc" : method?.slug[locale === "tr" ? "tr" : "en"]}`;
   }
+  if (page.kind === "service") segment = `services/${page.id}`;
   if (page.kind === "project" || page.kind === "archive") segment = `works/${page.id}`;
   if (page.kind === "industry") segment = `industries/${page.id}`;
   if (page.kind === "country") segment = page.id!.toLowerCase();

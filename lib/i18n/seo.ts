@@ -4,6 +4,7 @@ import { localizedContent } from "./content";
 import { methodCopy } from "./methods";
 import { pagePath, languageAlternates, type Page } from "./routes";
 import { siteOrigin, type Locale } from "./locales";
+import { visibilityCopy } from "./visibility-services";
 import { countryPages } from "./country-pages";
 import { getProject } from "../projects";
 const graphLocales: Record<Locale, string> = { tr: "tr_TR", en: "en_GB", de: "de_DE", fr: "fr_FR", ru: "ru_RU", ar: "ar_AR" };
@@ -19,6 +20,7 @@ export function pageMetadata(locale: Locale, page: Page): Metadata {
   if (page.kind === "works") title = t.seo_works_title;
   if (page.kind === "workshop") title = t.seo_workshop_title;
   if (page.kind === "method") { const copy = methodCopy(locale, page.id!); title = copy.title; description = copy.summary; }
+  if (page.kind === "service") { const copy = visibilityCopy[locale]; title = copy.name; description = copy.desc; }
   if (page.kind === "project") { const copy = content.projects[page.id!]; title = copy.title; description = copy.description; }
   if (page.kind === "archive") { title = content.archives[page.id!].title; description = title + ". " + t.archive_intro; }
   if (page.kind === "industry") { const copy = content.industries[page.id!]; title = copy.title; description = copy.description; }
