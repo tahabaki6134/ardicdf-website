@@ -42,7 +42,7 @@ export function PhotoGallery({ images, t, filters }: { images: GalleryImage[]; t
   }
 
   return <section className="mt-8" aria-label={t.nav_gallery}>
-    {filters && <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={t.nav_epoxy}>{filters.map(item => <button type="button" key={item.id} aria-pressed={filter === item.id} aria-controls="gallery-grid" onClick={() => { setFilter(item.id); setActive(null); setStatus(""); }} className="min-h-11 border border-ink/20 px-4 py-2 text-sm transition hover:border-bronze aria-pressed:bg-ink aria-pressed:text-porcelain">{item.label} <span className="ms-1 opacity-65">{item.id === "all" ? images.length : images.filter(image => image.category === item.id).length}</span></button>)}</div>}
+    {filters && <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={t.gallery_filter}>{filters.map(item => <button type="button" key={item.id} aria-pressed={filter === item.id} aria-controls="gallery-grid" onClick={() => { setFilter(item.id); setActive(null); setStatus(""); }} className="min-h-11 border border-ink/20 px-4 py-2 text-sm transition hover:border-bronze aria-pressed:bg-ink aria-pressed:text-porcelain">{item.label} <span className="ms-1 opacity-65">{item.id === "all" ? images.length : images.filter(image => image.category === item.id).length}</span></button>)}</div>}
     <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-y border-ink/15 py-4 text-sm text-ink/70">
       <span role="status" aria-live="polite">{visible.length} · {t.photo}</span><p>{t.gallery_watermark}</p>
     </div>

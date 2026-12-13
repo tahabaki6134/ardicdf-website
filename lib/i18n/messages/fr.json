@@ -215,5 +215,11 @@
   "budgetRange": "Budget envisagé",
   "intended_use_hint": "Intérieur / extérieur, contact du public, durée d’utilisation",
   "budget_hint": "Montant ou fourchette et devise, si connus",
-  "nav_epoxy": "Époxy"
+  "nav_epoxy": "Époxy",
+  "gallery_filter": "Filtrer les photos par thème",
+  "gallery_architecture": "Architecture et reliefs",
+  "gallery_scenic": "Décors et sculptures",
+  "gallery_brand": "Objets de marque et présentoirs",
+  "gallery_workshop": "Usinage CNC et moulage",
+  "selection_full": "Pour ajouter « {project} », retirez une des six références déjà sélectionnées."
 }

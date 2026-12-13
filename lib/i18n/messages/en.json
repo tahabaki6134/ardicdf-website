@@ -215,5 +215,11 @@
   "budgetRange": "Target budget",
   "intended_use_hint": "Indoor / outdoor, visitor contact, display duration",
   "budget_hint": "Amount or range and currency, if known",
-  "nav_epoxy": "Epoxy"
+  "nav_epoxy": "Epoxy",
+  "gallery_filter": "Filter photos by subject",
+  "gallery_architecture": "Architecture & reliefs",
+  "gallery_scenic": "Scenery & sculptures",
+  "gallery_brand": "Brand & display props",
+  "gallery_workshop": "CNC & mold making",
+  "selection_full": "To add “{project}”, remove one of the six references already in your brief."
 }
