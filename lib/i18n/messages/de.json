@@ -215,5 +215,11 @@
   "budgetRange": "Zielbudget",
   "intended_use_hint": "Innen / außen, Besucherkontakt, Nutzungsdauer",
   "budget_hint": "Falls bekannt: Betrag oder Spanne und Währung",
-  "nav_epoxy": "Epoxidharz"
+  "nav_epoxy": "Epoxidharz",
+  "gallery_filter": "Fotos nach Thema filtern",
+  "gallery_architecture": "Architektur und Reliefs",
+  "gallery_scenic": "Kulissen und Skulpturen",
+  "gallery_brand": "Marken- und Präsentationsobjekte",
+  "gallery_workshop": "CNC und Formenbau",
+  "selection_full": "Entfernen Sie eines der sechs ausgewählten Beispiele, um „{project}“ hinzuzufügen."
 }

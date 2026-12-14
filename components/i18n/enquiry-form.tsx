@@ -10,7 +10,7 @@ import { pagePath } from "@/lib/i18n/routes";
 import { methodFromQuery } from "@/lib/i18n/navigation";
 import { attachmentAccept, MAX_ATTACHMENTS, MAX_ATTACHMENT_BYTES } from "@/lib/attachment-options";
 import { useProjectSelection } from "../project-selection-provider";
-import { parseSelectedProjects } from "@/lib/projects";
+import { getProject, MAX_SELECTED_PROJECTS, parseSelectedProjects } from "@/lib/projects";
 import { getIndustry } from "@/lib/industries";
 import { contactEmail } from "@/lib/contact-details";
 import { trackConversion } from "../conversion-tracking";
@@ -25,6 +25,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
   const [token, setToken] = useState(""), [scriptReady, setScriptReady] = useState(false), [verificationError, setVerificationError] = useState("");
   const [sending, setSending] = useState(false), [sent, setSent] = useState(false), [confirmationSent, setConfirmationSent] = useState(false);
   const [hasComparison, setHasComparison] = useState(false);
+  const [requestedProject, setRequestedProject] = useState("");
   const { selected, ready, setSelected, toggle } = useProjectSelection();
   const widget = useRef<HTMLDivElement>(null), widgetId = useRef<string>();
   const details = useRef<HTMLDetailsElement>(null), successHeading = useRef<HTMLHeadingElement>(null), busy = useRef(false), started = useRef(false);
@@ -36,7 +37,12 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     const industry = params.get("industry") || "";
     setForm(current => ({ ...current, projectType: primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
     setHasComparison(Boolean(primary || alternative));
-    const ids = parseSelectedProjects(params.get("selected")); if (ids.length) setSelected(ids);
+    const shared = parseSelectedProjects(params.get("selected"));
+    const requested = getProject(params.get("project") || "")?.id || "";
+    setRequestedProject(requested);
+    if (shared.length || requested) {
+      setSelected(existing => [...(shared.length ? shared : existing), requested]);
+    }
   }, [methods, t.unsure, setSelected, ready]);
   useEffect(() => {
     if (!siteKey || !scriptReady || !widget.current || !window.turnstile || sent) return;
@@ -46,6 +52,18 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     return () => { if (widgetId.current) window.turnstile?.remove(widgetId.current); widgetId.current = undefined; };
   }, [scriptReady, sent, locale, t.error_verification]);
   useEffect(() => { if (sent) successHeading.current?.focus(); }, [sent]);
+  function toggleReference(id: string) {
+    const next = selected.includes(id) ? selected.filter(item => item !== id) : parseSelectedProjects([...selected, id]);
+    const url = new URL(window.location.href);
+    if (next.length) url.searchParams.set("selected", next.join(","));
+    else url.searchParams.delete("selected");
+    if (requestedProject === id) {
+      setRequestedProject("");
+      url.searchParams.delete("project");
+    }
+    window.history.replaceState(null, "", url);
+    toggle(id);
+  }
   function update(key: EnquiryField, value: string) {
     setForm(current => ({ ...current, [key]: value })); setErrors(current => ({ ...current, [key]: undefined }));
     if (!started.current) { started.current = true; trackConversion("project_enquiry_start", { language: locale }); }
@@ -85,7 +103,15 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
       <div><label htmlFor="enquiry-country" className="text-sm font-semibold">{t.country} *</label><select id="enquiry-country" name="country" required value={form.country} onChange={e => update("country", e.target.value)} className="field mt-2" aria-invalid={!!errors.country} aria-describedby={errors.country ? "country-error" : undefined}><option value="">{t.country_choose}</option>{countries.map(c => <option value={c.code} key={c.code}>{c.name}</option>)}</select>{errors.country && <p className="mt-2 text-sm text-red-800" id="country-error">{errors.country}</p>}</div>
       <label className="block text-sm font-semibold">{t.projectType}<select className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option>{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}<option>{t.other}</option></select></label>
       {hasComparison && field("materialPreference")}
-      {selected.length > 0 && <div><p className="text-sm font-semibold">{t.nav_selection}</p><ul className="mt-2 space-y-2">{selected.map(id => <li key={id} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><span>{projectNames[id]}</span><button type="button" onClick={() => toggle(id)} className="min-h-11 shrink-0 px-2 underline">{t.remove}</button></li>)}</ul></div>}
+      {selected.length > 0 && <div><p className="text-sm font-semibold">{t.nav_selection}</p><ul className="mt-2 space-y-2">{selected.map(id => <li key={id} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><span>{projectNames[id]}</span><button type="button" onClick={() => toggleReference(id)} className="min-h-11 shrink-0 px-2 underline">{t.remove}</button></li>)}</ul></div>}
+      {requestedProject && !selected.includes(requestedProject) && (
+        <div className="border-s-2 border-bronze ps-4">
+          <p role="status" className="text-sm leading-6">
+            {selected.length >= MAX_SELECTED_PROJECTS ? t.selection_full.replace("{project}", projectNames[requestedProject]) : projectNames[requestedProject]}
+          </p>
+          <button type="button" className="mt-2 min-h-11 underline disabled:opacity-50" disabled={selected.length >= MAX_SELECTED_PROJECTS} onClick={() => toggleReference(requestedProject)}>{t.select_project}</button>
+        </div>
+      )}
       <div><label className="button-secondary cursor-pointer" htmlFor="enquiry-files">{t.files}</label><input id="enquiry-files" type="file" multiple accept={attachmentAccept} aria-label={t.files} aria-describedby={fileError ? "file-help file-error" : "file-help"} className="sr-only" onChange={e => { const next = [...files, ...Array.from(e.target.files || [])]; e.target.value = ""; if (next.length > MAX_ATTACHMENTS || next.reduce((sum, file) => sum + file.size, 0) > MAX_ATTACHMENT_BYTES || next.some(file => !file.size || !/\.(pdf|jpe?g|png|webp)$/i.test(file.name) || file.name.length > 180)) { setFileError(t.error_files); return; } setFiles(next); setFileError(""); }} /><p id="file-help" className="mt-2 text-xs leading-6 text-ink/65">{t.files_help}</p>{files.length > 0 && <p role="status" className="mt-3 text-xs text-ink/70">{t.files_usage.replace("{count}", String(files.length)).replace("{size}", new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(files.reduce((sum, file) => sum + file.size, 0) / 1_000_000))}</p>}{files.length > 0 && <ul className="mt-3 space-y-2">{files.map((file, index) => <li key={`${file.name}-${index}`} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><bdi className="break-all">{file.name}</bdi><button type="button" className="min-h-11 shrink-0 px-2 underline" aria-label={`${t.remove} ${file.name}`} onClick={() => { setFiles(current => current.filter((_, i) => i !== index)); setFileError(""); }}>{t.remove}</button></li>)}</ul>}{fileError && <p id="file-error" role="alert" className="mt-2 text-sm text-red-800">{fileError} <button type="button" className="underline" onClick={() => setFileError("")}>{t.continue_files}</button></p>}</div>
       {field("referenceLink", { type: "url", placeholder: "https://…" })}
       <details ref={details} className="border-y border-ink/15 py-4"><summary className="cursor-pointer py-2 text-sm font-semibold">{t.optional_details} ({t.optional})</summary><div className="mt-5 space-y-5"><div className="grid gap-5 sm:grid-cols-2">{field("company")}{field("approximateDimensions", { placeholder: t.dimensions_hint })}{field("quantity")}{field("targetDeliveryDate", { type: "date" })}</div>{field("intendedUse", { placeholder: t.intended_use_hint })}{field("projectLocation")}{field("budgetRange", { placeholder: t.budget_hint })}{!hasComparison && field("materialPreference")}{field("targetFinish")}<label className="block text-sm font-semibold">{t.installationSupport}<select className="field mt-2" value={form.installationSupport} onChange={e => update("installationSupport", e.target.value)}><option value="">{t.scope_discuss}</option>{[t.scope_all, t.scope_make, t.scope_ship].map(value => <option key={value}>{value}</option>)}</select></label><label className="block text-sm font-semibold">{t.confidentiality}<select className="field mt-2" value={form.confidentiality} onChange={e => update("confidentiality", e.target.value)}><option value="">{t.nda_standard}</option><option>{t.nda_required}</option></select></label><p className="text-xs leading-6 text-ink/65">{t.nda_note}</p></div></details>

@@ -4,6 +4,7 @@ import { getProject } from "@/lib/projects";
 import { epoxyImages } from "@/lib/photo-gallery";
 import { localizedContent } from "@/lib/i18n/content";
 import { pagePath } from "@/lib/i18n/routes";
+import { projectEnquiryPath } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import collections from "@/lib/i18n/messages/collections.json";
@@ -40,7 +41,7 @@ export function CollectionLinks({ locale, t }: Props) {
 
 export function EpoxyCollection({ locale, t }: Props) {
   const copy = collections[locale];
-  const contact = pagePath(locale, { kind: "contact" }) + "?method=epoxy&selected=epoxy-wood-collection#brief";
+  const contact = projectEnquiryPath(locale, collectionId, "epoxy");
   const filters = [{ id: "all", label: copy.all }, ...["clocks", "lighting", "serving", "casting", "art"].map((id, i) => ({ id, label: copy.groups[i] }))];
   return <>
     <Link className="text-link mb-6 inline-block" href={pagePath(locale, { kind: "works" })}>{t.all_projects}</Link>

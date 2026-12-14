@@ -1,10 +1,16 @@
 import { getIndustry } from "../industries";
-import { parseSelectedProjects } from "../projects";
+import { getProject, parseSelectedProjects } from "../projects";
 import type { Locale } from "./locales";
 import { pageLocales, pagePath, parsePublicPath, routeMethodIds } from "./routes";
 
 export function methodFromQuery(value: string | null) {
   return value && routeMethodIds.includes(value) ? value : undefined;
+}
+
+export function projectEnquiryPath(locale: Locale, projectId: string, method?: string) {
+  const query = new URLSearchParams({ project: projectId });
+  if (method) query.set("method", method);
+  return pagePath(locale, { kind: "contact" }) + "?" + query + "#brief";
 }
 
 export function comparisonFromQuery(params: URLSearchParams) {
@@ -31,6 +37,8 @@ export function languagePath(pathname: string, locale: Locale, params = new URLS
   }
   const selected = parseSelectedProjects(params.get("selected"));
   if (selected.length) query.set("selected", selected.join(","));
+  const project = params.get("project");
+  if (project && getProject(project)) query.set("project", project);
   const industry = params.get("industry");
   if (industry && getIndustry(industry)) query.set("industry", industry);
   const fragment = ["#brief", "#methods", "#featured-projects", "#project-delivery"].includes(hash) ? hash : "";

@@ -290,7 +290,6 @@ test('gallery includes published images once, labels concepts and localizes rout
 
 test('new collections preserve localized enquiry context and include all supplied media', () => {
   const {epoxyImages,galleryImages}=require('../lib/photo-gallery.ts');
-  const {parseSelectedProjects}=require('../lib/projects.ts');
   for (const locale of locales) {
     const items=epoxyImages(locale);
     assert.equal(items.length,34);
@@ -301,7 +300,8 @@ test('new collections preserve localized enquiry context and include all supplie
       assert.equal(parsePublicPath(item.href).page.id,'epoxy-wood-collection');
       const enquiry=new URL(item.enquiryHref,siteOrigin);
       assert.equal(enquiry.searchParams.get('method'),'epoxy');
-      assert.deepEqual(parseSelectedProjects(enquiry.searchParams.get('selected')),['epoxy-wood-collection']);
+      assert.equal(enquiry.searchParams.get('project'),'epoxy-wood-collection');
+      assert.equal(enquiry.searchParams.has('selected'),false);
     }
     const mascot=localizedContent(locale).projects['astronaut-monkey-mascot'];
     assert.equal(mascot.gallery.length,2);
@@ -312,6 +312,42 @@ test('new collections preserve localized enquiry context and include all supplie
     }
   }
   for(let i=1;i<=4;i++)for(const extension of ['mp4','webp'])assert.ok(fs.existsSync(path.join(root,`public/works/astronaut-monkey-mascot/detail-${i}.${extension}`)));
+});
+
+test('gallery topics cover the published catalogue and its image sitemap in every language', async () => {
+  const { galleryImages, galleryFilters } = require('../lib/photo-gallery.ts');
+  const xml = await require('../app/portfolio-images.xml/route.ts').GET().text();
+  for (const locale of locales) {
+    const images = galleryImages(locale);
+    const topics = galleryFilters(locale).filter(item => item.id !== 'all').map(item => item.id);
+    assert.deepEqual(new Set(images.map(image => image.category)), new Set(topics));
+    assert.ok(images.every(image => image.concept === (image.category === 'concepts')));
+
+    const gallery = siteOrigin + pagePath(locale, { kind: 'gallery' });
+    const record = xml.split('<url><loc>' + gallery + '</loc>')[1].split('</url>')[0];
+    for (const image of images) assert.ok(record.includes('<image:loc>' + new URL(image.src, siteOrigin).href + '</image:loc>'), image.src);
+    for (const project of projects) {
+      const page = siteOrigin + pagePath(locale, { kind: 'project', id: project.id });
+      const entry = xml.split('<url><loc>' + page + '</loc>')[1].split('</url>')[0];
+      assert.ok(entry.includes('<image:loc>' + new URL(project.image, siteOrigin).href + '</image:loc>'));
+    }
+  }
+});
+
+test('a quote from one project keeps its reference distinct from an explicitly shared selection', () => {
+  const { projectEnquiryPath, languagePath } = require('../lib/i18n/navigation.ts');
+  const id = 'xps-topographic-relief';
+  const url = new URL(projectEnquiryPath('en', id), siteOrigin);
+  assert.equal(url.searchParams.get('project'), id);
+  assert.equal(url.searchParams.has('selected'), false);
+  url.searchParams.set('selected', 'plaster-wall-relief,unknown');
+  for (const locale of locales) {
+    const translated = new URL(languagePath(url.pathname, locale, url.searchParams, url.hash), siteOrigin);
+    assert.equal(translated.searchParams.get('project'), id);
+    assert.equal(translated.searchParams.get('selected'), 'plaster-wall-relief');
+    assert.equal(translated.hash, '#brief');
+    assert.equal(languagePath(url.pathname, locale, new URLSearchParams('project=unknown')), '/' + locale + '/contact');
+  }
 });
 
 test('both relief cases have localized image captions, canonicals and sitemap image entries', async () => {

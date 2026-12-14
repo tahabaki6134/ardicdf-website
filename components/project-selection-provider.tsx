@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type SetStateAction } from "react";
 import { MAX_SELECTED_PROJECTS, parseSelectedProjects } from "@/lib/projects";
 import { trackConversion } from "./conversion-tracking";
 
@@ -8,7 +8,7 @@ const storageKey = "ardic-selected-work-v1";
 const SelectionContext = createContext<{
   selected: string[];
   ready: boolean;
-  setSelected: (ids: string[]) => void;
+  setSelected: (ids: SetStateAction<string[]>) => void;
   toggle: (id: string) => void;
 }>({ selected: [], ready: false, setSelected: () => {}, toggle: () => {} });
 
@@ -35,8 +35,8 @@ export function ProjectSelectionProvider({ children }: { children: React.ReactNo
     }
   }, [selected, ready]);
 
-  const setSelected = useCallback((ids: string[]) => {
-    updateSelected(parseSelectedProjects(ids));
+  const setSelected = useCallback((ids: SetStateAction<string[]>) => {
+    updateSelected(current => parseSelectedProjects(typeof ids === "function" ? ids(current) : ids));
   }, []);
 
   function toggle(id: string) {

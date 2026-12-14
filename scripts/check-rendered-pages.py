@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse, parse_qs, unquote
+from xml.etree import ElementTree as ET
 root=Path(__file__).resolve().parent.parent
 class Page(HTMLParser):
     def __init__(self):
@@ -46,7 +47,11 @@ for route,p in pages.items():
         path=urlparse(src).path
         if path=='/_next/image':path=parse_qs(urlparse(src).query)['url'][0]
         if path.startswith('/') and not (root/'public'/unquote(path.lstrip('/'))).is_file():errors.append(f'Missing image: {path}')
-assert len(pages)==258,len(pages)
+sitemap = ET.parse(root / '.next/server/app/sitemap.xml.body')
+expected = {urlparse(loc.text).path for loc in sitemap.findall('{*}url/{*}loc')}
+expected.update(f'/{locale}/project-selection' for locale in locales)
+if set(pages) != expected:
+    errors.append(f'Rendered pages differ from the published routes: {sorted(set(pages) ^ expected)}')
 if errors:
     print('\n'.join(errors[:40]));raise SystemExit(f'{len(errors)} rendered-page issues')
 print(f'{len(pages)} rendered HTML pages: language, RTL, H1, canonical, reciprocal alternates, internal links, anchors and image paths passed')

@@ -215,5 +215,11 @@
   "budgetRange": "Hedef bütçe",
   "intended_use_hint": "İç / dış mekân, ziyaretçi teması, kullanım süresi",
   "budget_hint": "Biliniyorsa tutar veya aralık ve para birimi",
-  "nav_epoxy": "Epoksi"
+  "nav_epoxy": "Epoksi",
+  "gallery_filter": "Fotoğrafları konuya göre süz",
+  "gallery_architecture": "Mimari ve rölyef",
+  "gallery_scenic": "Sahne dekoru ve heykel",
+  "gallery_brand": "Marka ve teşhir objeleri",
+  "gallery_workshop": "CNC ve kalıp üretimi",
+  "selection_full": "“{project}” projesini eklemek için seçtiğiniz altı örnekten birini kaldırın."
 }
