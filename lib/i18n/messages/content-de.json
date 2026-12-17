@@ -137,28 +137,28 @@
   },
   "industries": {
     "retail-brand-activations": {
-      "title": "Einzelhandel und Markeninszenierung",
-      "description": "Übergroße Produktmodelle, individuelle Displays, Theken und Markenelemente. Gestaltung, Einsatzdauer, Besucherkontakt und Transportmaße werden gemeinsam betrachtet."
+      "title": "XXL-Produktnachbildungen und Schaufensterdisplays",
+      "description": "Wir fertigen übergroße Flakons, Verpackungsmodelle und Displays für Schaufenster und Pop-up-Stores. Für das Angebot helfen Produktzeichnungen, Farbvorgaben und Stückzahlen."
     },
     "events-exhibitions": {
-      "title": "Events und Messen",
-      "description": "Bühnenformen, Messedisplays und Fotokulissen. Modularität, Zugang, Montagezeit und Wiederverwendung bestimmen die Fertigungsplanung."
+      "title": "Bühnenbildbau und Messekulissen",
+      "description": "Wir bauen modulare Bühnenbilder, Kunstfelsen und Requisiten für Konzerte, Messen und Tourneen. Die Bauteile stimmen wir auf Transport und Aufbauzeiten ab."
     },
     "museums-themed-attractions": {
-      "title": "Museen und Themenattraktionen",
-      "description": "Skulpturen, Tierfiguren, Reliefs und Landschaftselemente. Nahsichtdetails, Pflege, Befestigungen und Besucherzugang werden projektspezifisch bewertet."
+      "title": "Kulissenbau für Museen und Freizeitparks",
+      "description": "Kunstfelsen, Figuren und begehbare Kulissen für Ausstellungen und Themenwelten. Wir planen Details und Befestigungen passend zu den Besucherwegen."
     },
     "hospitality-architectural-decor": {
-      "title": "Hotellerie und Architekturdekoration",
-      "description": "Einbau- und freistehende Möbel, Empfangstheken, Säulen und Fassadendetails. Maße, Materialübergänge, Oberflächen und Montageanschlüsse werden gemeinsam geplant."
+      "title": "Empfangstheken und Bartresen nach Maß",
+      "description": "Wir fertigen Empfangstheken, Bartresen und plastische Wandverkleidungen für Hotels, Restaurants und Geschäftsräume. Senden Sie uns Grundriss und Materialwünsche."
     },
     "film-television": {
-      "title": "Film und Fernsehen",
-      "description": "Studiokulissen, große Requisiten und Sonderformen. Blickwinkel, Licht, Handhabung, Transport und Aufbaufolge bestimmen die Umsetzung."
+      "title": "Kulissen und Requisiten für Film und Fernsehen",
+      "description": "Für Studios und Filmsets bauen wir Kulissen und Großrequisiten. Kamerawinkel, Licht und die Reihenfolge beim Aufbau fließen in die Fertigung ein."
     },
     "prototypes-display-models": {
-      "title": "Prototypen und Präsentationsmodelle",
-      "description": "Modelle zur Formprüfung, Präsentation oder weiteren Fertigung. CNC, Druck oder Abformung werden nach Zweck, Toleranzen, Oberfläche und Stückzahl gewählt."
+      "title": "Prototypenbau und Messemodelle",
+      "description": "Wir fertigen Anschauungsmodelle und Prototypen per CNC-Fräsen, großformatigem 3D-Druck oder Formguss. Vergleichen Sie Verfahren für Einzelstücke und Kleinserien."
     }
   },
   "concepts": {

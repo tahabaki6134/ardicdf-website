@@ -137,28 +137,28 @@
   },
   "industries": {
     "retail-brand-activations": {
-      "title": "Commerce et activations de marque",
-      "description": "Répliques de produits agrandies, présentoirs sur mesure, comptoirs et éléments de marque. Identité visuelle, durée d’usage, contact du public et dimensions de transport sont étudiés ensemble."
+      "title": "Objets géants et PLV sur mesure",
+      "description": "Nous fabriquons des factices géants, des répliques de flacons et des présentoirs pour vitrines et boutiques éphémères. Joignez le plan du produit et vos références couleur."
     },
     "events-exhibitions": {
-      "title": "Événements et expositions",
-      "description": "Formes scéniques, présentoirs d’exposition et espaces photo. La fabrication tient compte de la modularité, des accès, des créneaux de montage et du réemploi."
+      "title": "Décors événementiels et éléments de stand",
+      "description": "Décors de scène modulaires, faux rochers et accessoires pour concerts, salons et tournées. Les dimensions tiennent compte du transport et des horaires de montage."
     },
     "museums-themed-attractions": {
-      "title": "Musées et espaces thématiques",
-      "description": "Sculptures, figures animales, reliefs et éléments de paysage. Détails vus de près, entretien, fixations et accès du public sont étudiés dans le projet."
+      "title": "Décors pour musées et parcs à thème",
+      "description": "Nous réalisons des faux rochers, des personnages sculptés et des décors immersifs pour les musées et parcs à thème, en fonction du parcours des visiteurs."
     },
     "hospitality-architectural-decor": {
-      "title": "Hôtellerie et décor architectural",
-      "description": "Mobilier intégré et indépendant, banques d’accueil, colonnes et détails de façade. Dimensions, interfaces de matériaux, finition et raccordements de pose sont coordonnés."
+      "title": "Banques d’accueil et comptoirs sur mesure",
+      "description": "Nous fabriquons des banques d’accueil, des comptoirs de bar et des panneaux muraux sculptés pour hôtels et restaurants. Envoyez le plan et les finitions souhaitées."
     },
     "film-television": {
-      "title": "Cinéma et télévision",
-      "description": "Décors de studio, grands accessoires et formes spécifiques. Angles de vue, éclairage, manipulation, transport et ordre de montage guident le travail."
+      "title": "Décors de cinéma et de télévision",
+      "description": "Décors de studio, accessoires grand format et éléments sur mesure pour les tournages. Nous étudions les angles de prise de vue, l’éclairage et le montage."
     },
     "prototypes-display-models": {
-      "title": "Prototypes et modèles de présentation",
-      "description": "Modèles pour valider une forme, présenter un projet ou préparer une fabrication. CNC, impression ou moulage sont choisis selon l’objectif, les tolérances, la finition et le nombre d’exemplaires."
+      "title": "Fabrication de prototypes et de maquettes",
+      "description": "Usinage CNC, impression 3D grand format et moulage pour vos prototypes et maquettes d’exposition. Comparez les procédés pour une pièce unique ou une petite série."
     }
   },
   "concepts": {

@@ -49,7 +49,7 @@ export const industries: Industry[] = [
     description:
       "Scenic environments, statement props and modular display elements for concerts, exhibitions, launches and touring experiences.",
     image:
-      "/works/modular-artificial-rock-concert-environment/concert-rock-environment-full-stage.jpeg",
+      "/works/modular-artificial-rock-concert-environment/concert-rock-environment-side-view.jpeg",
     alt: "Artificial-rock scenic environment in a completed concert setting",
     applications: [
       {
@@ -114,8 +114,8 @@ export const industries: Industry[] = [
     description:
       "Custom decorative forms for hotels, restaurants, retail interiors and architectural projects, coordinated around the designer’s geometry and finish intent.",
     image:
-      "/projects/portfolio/historical-thematic-environments/historical-thematic-environments-04.jpeg",
-    alt: "Paired classical decorative columns with a stone-effect finish",
+      "/works/sculptural-reception-interior/reception.webp",
+    alt: "Sculptural blue reception counter and silver-grey wall panels",
     applications: [
       {
         title: "Architectural ornament",
