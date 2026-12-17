@@ -406,3 +406,32 @@ test('fiberglass sculpture offering is crawlable in each locale and keeps old se
     assert.equal(redirected.headers.get('location'),siteOrigin+to);
   }
 });
+
+test('European delivery guides link to genuine sectors with matching metadata and imagery', () => {
+  const { europeanGuide } = require('../lib/i18n/europe.ts');
+  const { pageStructuredData } = require('../lib/i18n/structured-data.ts');
+  for (const [locale, region] of [['en','Europe'], ['de','Europa'], ['fr','Europe']]) {
+    const guide = europeanGuide(locale);
+    const home = pageMetadata(locale, { kind: 'home' });
+    const planning = pageMetadata(locale, { kind: 'planning' });
+    assert.ok(home.title.includes(region));
+    assert.equal(home.description, guide.meta);
+    assert.ok(planning.title.startsWith(guide.title));
+    assert.ok(guide.examples.length >= 3);
+    for (const { industry } of guide.examples) {
+      assert.ok(industries.some(item => item.slug === industry));
+    }
+    for (const sector of industries) {
+      const page = { kind: 'industry', id: sector.slug };
+      const meta = pageMetadata(locale, page);
+      const [service, trail] = pageStructuredData(locale, page)['@graph'];
+      assert.equal(service['@type'], 'Service');
+      assert.equal(service.serviceType, localizedContent(locale).industries[sector.slug].title);
+      assert.equal(service.image, meta.openGraph.images[0].url);
+      assert.equal(service.image, siteOrigin + sector.image);
+      assert.equal(service.url, meta.alternates.canonical);
+      assert.equal(trail.itemListElement[1].item, siteOrigin + '/' + locale + '/industries');
+      assert.equal(trail.itemListElement[2].item, service.url);
+    }
+  }
+});

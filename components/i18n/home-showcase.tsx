@@ -5,30 +5,50 @@ import type { Dictionary } from "@/lib/i18n/dictionary";
 import { localizedContent } from "@/lib/i18n/content";
 import { methodIds, methodCopy } from "@/lib/i18n/methods";
 import { pagePath } from "@/lib/i18n/routes";
+import { concertDetailImages } from "@/lib/site-showcase";
 import { getProject } from "@/lib/projects";
 
 type Props = { locale: Locale; t: Dictionary };
 export function HomeShowcase({ locale, t }: Props) {
-  const project = getProject("sculptural-reception-interior")!;
   const content = localizedContent(locale);
-  const copy = content.projects[project.id];
-  const [cover] = project.gallery!;
-  const href = pagePath(locale, { kind: "project", id: project.id });
-  return <section className="home-intro grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
-    <div>
-      <p className="eyebrow">{t.hero_eyebrow}</p>
-      <h1 className="mt-4 font-display text-[2.25rem] leading-[1.12] sm:text-5xl xl:text-[3.4rem]">{t.hero_title}{" "}<span className="mt-1 block text-bronze">{t.hero_accent}</span></h1>
-      <p className="mt-5 max-w-xl text-base leading-7 text-ink/75">{t.hero_intro}</p>
-      <div className="mt-6 flex flex-wrap gap-3"><Link className="button-primary" href={pagePath(locale, { kind: "contact" }) + "#brief"}>{t.send_project} <span aria-hidden="true">↗</span></Link><Link className="button-secondary" href={pagePath(locale, { kind: "works" })}>{t.all_projects}</Link><Link className="button-secondary" href={pagePath(locale, { kind: "gallery" })}>{t.nav_gallery} ↗</Link></div>
-    </div>
-    <div className="min-w-0">
-      <Link href={href} className="block"><figure>
-        <Image src={cover.src} alt={copy.gallery![0].alt} width={cover.width} height={cover.height} priority sizes="(min-width:1280px) 690px, (min-width:1024px) 55vw, 100vw" className="h-auto w-full bg-smoke/20" />
-        <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm leading-6"><span>{copy.title}</span><span aria-hidden="true">↗</span></figcaption>
-      </figure></Link>
-      <div className="mt-5 grid grid-cols-[1.25fr_1fr] gap-4">
-        {[{ id: "modular-artificial-rock-concert-environment", src: getProject("modular-artificial-rock-concert-environment")!.image, label: t.hero_scenic, contain: false }, { id: "cosmetic-bottle-display-props", src: "/projects/portfolio/commercial-brand-installations/commercial-brand-installations-10.jpeg", label: t.hero_brand, contain: true }].map(item => <Link key={item.id} href={pagePath(locale, { kind: "project", id: item.id })} className="min-w-0"><figure><div className="relative h-36 bg-smoke/30 sm:h-44"><Image src={item.src} alt={content.projects[item.id].title} fill sizes="(min-width:1280px) 380px, (min-width:1024px) 30vw, 55vw" className={item.contain ? "object-contain" : "object-cover"} /></div><figcaption className="mt-2 text-xs leading-5 sm:text-sm">{item.label} <span aria-hidden="true">↗</span></figcaption></figure></Link>)}
+  const stage = "modular-artificial-rock-concert-environment";
+  const stageTitle = content.projects[stage].title;
+  return <section className="studio-hero" aria-labelledby="studio-title">
+    <div className="studio-copy">
+      <p className="studio-kicker">{t.hero_eyebrow}</p>
+      <h1 id="studio-title" className="font-display">{t.hero_title}{" "}<span>{t.hero_accent}</span></h1>
+      <p className="studio-description">{t.hero_intro}</p>
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Link className="studio-quote" data-track-location="home-hero" href={pagePath(locale, { kind: "contact" }) + "#brief"}>{t.nav_contact} <span aria-hidden="true">↗</span></Link>
+        <Link href={pagePath(locale, { kind: "works" })} className="studio-link">{t.all_projects} <span aria-hidden="true">↗</span></Link>
       </div>
+    </div>
+    <Link href={pagePath(locale, { kind: "project", id: stage })} className="studio-photo">
+      <Image src={concertDetailImages[1]} alt={stageTitle} fill priority sizes="(min-width: 1440px) 806px, (min-width: 900px) 56vw, 100vw" className="object-cover" />
+      <span className="studio-caption">{stageTitle}<span aria-hidden="true">↗</span></span>
+    </Link>
+  </section>;
+}
+
+export function FeaturedProjects({ locale, t }: Props) {
+  const { projects } = localizedContent(locale);
+  const featured = ["sculptural-reception-interior", "cosmetic-bottle-display-props", "ornamental-elephant-sculpture"];
+  return <section id="featured-projects" className="mt-12 md:mt-16" aria-labelledby="featured-title">
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <h2 id="featured-title" className="font-display text-4xl tracking-tight md:text-5xl">{t.works_title}</h2>
+      <Link className="text-link py-2" href={pagePath(locale, { kind: "gallery" })}>{t.nav_gallery} <span aria-hidden="true">↗</span></Link>
+    </div>
+    <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-[1.65fr_1fr_1fr] md:gap-6">
+      {featured.map((id, index) => {
+        const project = getProject(id)!;
+        const copy = projects[id];
+        return <Link key={id} className="group col-span-1 min-w-0 first:col-span-2 md:first:col-span-1" href={pagePath(locale, { kind: "project", id })}>
+          <div className={`relative overflow-hidden bg-smoke/40 md:h-[min(30vw,378px)] ${index === 0 ? "aspect-[16/10]" : "aspect-[4/5]"} md:aspect-auto`}>
+            <Image src={project.image} alt={copy.gallery?.[0]?.alt || copy.title} fill sizes={index === 0 ? "(min-width: 1280px) 528px, (min-width: 768px) 44vw, 100vw" : "(min-width: 1280px) 320px, (min-width: 768px) 27vw, 48vw"} className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
+          </div>
+          <h3 className="mt-3 flex justify-between gap-2 text-sm font-semibold leading-6 group-hover:text-bronze md:text-base">{copy.title}<span aria-hidden="true">↗</span></h3>
+        </Link>;
+      })}
     </div>
   </section>;
 }

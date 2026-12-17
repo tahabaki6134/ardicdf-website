@@ -4,15 +4,15 @@ import { locales, siteOrigin } from "@/lib/i18n/locales";
 import { allPages, pageLocales, pagePath, languageAlternates, type Page } from "@/lib/i18n/routes";
 
 function lastModified({ kind, id }: Page) {
-  if (kind === "gallery" || kind === "contact") return "2026-12-14";
-  if (kind === "service" || kind === "services" || (kind === "method" && id === "glass") ||
-      (kind === "industry" && ["events-exhibitions", "museums-themed-attractions", "hospitality-architectural-decor"].includes(id!))) return "2026-12-08";
-  if (kind === "home" || kind === "works" || (kind === "project" && reliefProjectIds.some(project => project === id)) ||
+  if (["home", "planning", "works", "contact", "industries", "industry"].includes(kind)) return "2026-12-17";
+  if (kind === "gallery") return "2026-12-14";
+  if (kind === "service" || kind === "services" || (kind === "method" && id === "glass")) return "2026-12-08";
+  if ((kind === "project" && reliefProjectIds.some(project => project === id)) ||
       (kind === "method" && id === "foam")) return "2026-12-03";
   if ((kind === "project" && ["astronaut-monkey-mascot", "epoxy-wood-collection"].includes(id!)) ||
       (kind === "method" && id === "epoxy")) return "2026-11-13";
-  if (["industries", "industry", "project"].includes(kind)) return "2026-11-04";
-  if (["compare", "workshop", "about", "planning"].includes(kind) || (kind === "method" && id === "printing")) return "2026-10-19";
+  if (kind === "project") return "2026-11-04";
+  if (["compare", "workshop", "about"].includes(kind) || (kind === "method" && id === "printing")) return "2026-10-19";
   return "2026-09-22";
 }
 

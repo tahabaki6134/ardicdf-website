@@ -137,28 +137,28 @@
   },
   "industries": {
     "retail-brand-activations": {
-      "title": "Retail & brand activations",
-      "description": "Oversized product replicas, bespoke displays, counters and brand elements. Visual identity, display duration, visitor contact and shipping dimensions are considered together."
+      "title": "Giant product replicas & retail displays",
+      "description": "We make oversized bottles, packaging replicas and window displays for launches and pop-up shops. Send a product drawing, brand colours and the number of locations."
     },
     "events-exhibitions": {
-      "title": "Events & exhibitions",
-      "description": "Scenic forms, exhibition displays and photo settings. Production is planned around modularity, access, installation windows and reuse."
+      "title": "Stage scenery & exhibition props",
+      "description": "Modular stage sets, artificial rockwork and custom props for concerts, trade shows and touring events. We plan each section around transport and load-in times."
     },
     "museums-themed-attractions": {
-      "title": "Museums & themed attractions",
-      "description": "Sculptures, animal figures, reliefs and landscape elements. Close-view detail, maintenance, fixings and visitor access are assessed within the project."
+      "title": "Museum exhibits & themed environments",
+      "description": "We build artificial rock formations, sculpted figures and architectural scenery for museums, visitor attractions and theme parks. See examples and plan your brief."
     },
     "hospitality-architectural-decor": {
-      "title": "Hospitality & architectural decor",
-      "description": "Fitted and freestanding furniture, reception counters, columns and facade details. Dimensions, material interfaces, finish and installation connections are planned together."
+      "title": "Bespoke reception desks & bar counters",
+      "description": "Custom reception desks, bar counters and sculptural wall panels for hotels, restaurants and commercial interiors. Share your floor plan and finish references."
     },
     "film-television": {
-      "title": "Film & television",
-      "description": "Studio scenery, oversized camera-facing props and custom forms. Viewing angles, lighting, handling, portability and assembly sequence guide the work."
+      "title": "Film & TV set fabrication",
+      "description": "Studio sets, large props and custom scenery for film and television. We review camera angles, lighting and how the set will be assembled before filming."
     },
     "prototypes-display-models": {
-      "title": "Prototypes & display models",
-      "description": "Models for form review, presentation or subsequent manufacturing. CNC, printing or molding is selected for the purpose, tolerances, finish and number of copies."
+      "title": "Prototype fabrication & display models",
+      "description": "We build physical prototypes and exhibition models with CNC machining, large-format 3D printing and moulds. Compare options for a single model or a short run."
     }
   },
   "concepts": {

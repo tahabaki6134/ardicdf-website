@@ -2,6 +2,8 @@ import Link from "next/link";
 import delivery from "@/lib/i18n/messages/delivery.json";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/i18n/dictionary";
+import { localizedContent } from "@/lib/i18n/content";
+import { europeanGuide } from "@/lib/i18n/europe";
 import { pagePath } from "@/lib/i18n/routes";
 
 type Props = { locale: Locale; t: Dictionary };
@@ -22,7 +24,19 @@ export function InternationalSummary({ locale, t }: Props) {
 
 export function ProjectDeliveryGuide({ locale, t }: Props) {
   const copy = delivery[locale];
+  const guide = europeanGuide(locale);
+  const { industries } = localizedContent(locale);
   return <>
+    {guide && <section className="mt-9 border-y border-ink/15 bg-white/60 p-6 md:p-8" aria-labelledby="europe-checklist">
+      <h2 id="europe-checklist" className="font-display text-3xl">{guide.checklist}</h2>
+      <div className="mt-6 grid gap-7 lg:grid-cols-3">{guide.examples.map(example =>
+        <article key={example.industry} className="flex min-w-0 flex-col">
+          <h3 className="text-lg font-semibold">{example.title}</h3>
+          <p className="mb-4 mt-3 flex-1 text-sm leading-7 text-ink/75">{example.text}</p>
+          <Link className="text-link self-start py-2" href={pagePath(locale, { kind: "industry", id: example.industry })}>{industries[example.industry].title} ↗</Link>
+        </article>)}</div>
+      <Link className="button-primary mt-6" href={pagePath(locale, { kind: "contact" }) + "#brief"}>{t.nav_contact} ↗</Link>
+    </section>}
     <section className="mt-9" aria-labelledby="delivery-steps">
       <h2 id="delivery-steps" className="font-display text-3xl">{t.guide_steps}</h2>
       <ol className="mt-6 grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-3">{copy.steps.map((step, index) => <li key={step.title} className="border-t border-ink/20 pt-5">
