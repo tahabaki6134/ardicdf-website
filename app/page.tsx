@@ -139,7 +139,8 @@ export default function Home() {
               <h2>Bir fikriniz mi var?</h2>
               <p className="contact-lead">Ölçü, adet ve varsa çizim veya model bilgilerini iletin. Projenizi üretim yöntemi açısından değerlendirelim.</p>
               <div className="contact-info">
-                <p><b>Lokasyon</b><br/>Ferhatpaşa, Ataşehir / İstanbul</p>
+                <p><b>Adres</b><br/>Ferhatpaşa Mah., Karadeniz Cad. No: 131<br/>34779 Ataşehir / İstanbul</p>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=EPSLAM%20Yap%C4%B1&amp;query_place_id=ChIJWZfCyWDPyhQRZ6XABhDOoZQ" target="_blank" rel="noopener noreferrer">Google Haritalar’da aç</a></p>
                 <p><b>E-posta</b><br/><a href={`mailto:${quoteEmail}`}>{quoteEmail}</a></p>
                 <p><b>Telefon</b><br/><a href={`tel:${phone}`}>+90 532 743 84 41</a></p>
               </div>
