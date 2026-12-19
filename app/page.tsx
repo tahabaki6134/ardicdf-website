@@ -1,3 +1,22 @@
+"use client";
+
+import type { FormEvent } from "react";
+
+const quoteEmail = "epslamyusuf@gmail.com";
+const phone = "+905327438441";
+
+function openQuoteEmail(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const read = (name: string) => String(data.get(name) ?? "").trim();
+  const subject = encodeURIComponent("EPSLAM | Teklif talebi");
+  const body = encodeURIComponent(
+    ["Ad soyad: " + read("ad"), "Telefon: " + read("telefon"),
+     "E-posta: " + read("email"), "", "Proje açıklaması:", read("mesaj")].join("\n")
+  );
+  window.location.href = `mailto:${quoteEmail}?subject=${subject}&body=${body}`;
+}
+
 const services = [
   ["01","3D EPS Modelleme","Heykel, figür, obje, ürün replikası ve büyük ölçekli özel formların üretimi."],
   ["02","2D Kesim & Logo","Logo, yazı, panel, desen ve projeye özel geometrik kesimler."],
@@ -121,15 +140,17 @@ export default function Home() {
               <p className="contact-lead">Ölçü, adet ve varsa çizim veya model bilgilerini iletin. Projenizi üretim yöntemi açısından değerlendirelim.</p>
               <div className="contact-info">
                 <p><b>Lokasyon</b><br/>Ferhatpaşa, Ataşehir / İstanbul</p>
-                <p><b>E-posta</b><br/><a href="mailto:info@epslam.com">info@epslam.com</a></p>
+                <p><b>E-posta</b><br/><a href={`mailto:${quoteEmail}`}>{quoteEmail}</a></p>
+                <p><b>Telefon</b><br/><a href={`tel:${phone}`}>+90 532 743 84 41</a></p>
               </div>
             </div>
-            <form className="form" action="mailto:info@epslam.com" method="post" encType="text/plain">
-              <label>Ad Soyad<input name="ad" placeholder="Adınız" /></label>
-              <label>Telefon<input name="telefon" placeholder="05xx xxx xx xx" /></label>
-              <label className="full">E-posta<input type="email" name="email" placeholder="ornek@firma.com" /></label>
-              <label className="full">Proje Açıklaması<textarea name="mesaj" placeholder="Ölçü, adet, kullanım alanı ve projenizi kısaca anlatın." /></label>
-              <button className="button submit full" type="submit">Teklif Talebi Gönder</button>
+            <form className="form" onSubmit={openQuoteEmail} aria-describedby="quote-note">
+              <label>Ad Soyad<input required autoComplete="name" name="ad" placeholder="Adınız" /></label>
+              <label>Telefon<input type="tel" autoComplete="tel" name="telefon" placeholder="05xx xxx xx xx" /></label>
+              <label className="full">E-posta<input type="email" autoComplete="email" required name="email" placeholder="ornek@firma.com" /></label>
+              <label className="full">Proje Açıklaması<textarea required name="mesaj" placeholder="Ölçü, adet, kullanım alanı ve projenizi kısaca anlatın." /></label>
+              <button className="button submit full" type="submit">E-posta taslağını aç</button>
+              <p id="quote-note" className="full">Göndermeden önce teklif talebinizi e-posta uygulamanızda kontrol edebilirsiniz.</p>
             </form>
           </div>
         </section>
