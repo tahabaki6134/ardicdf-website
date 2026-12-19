@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArchitectureGallery from "../../architecture-gallery";
 import { services, siteUrl } from "../../site-content";
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,5 +26,6 @@ export default async function Detail({params}:Props) {
       <article className="about-copy"><h2>Nasıl çalışıyoruz?</h2><p>{service.detail}</p><h2>Teklif için ne gerekli?</h2><p>Ölçü, adet, kullanım yeri ve hedef teslim tarihini iletin. Varsa çizim, model veya referans görseli e-postanıza ekleyin.</p><Link className="button" href="/iletisim">Teklif iste</Link></article>
       <aside className="service-card"><h2>Uygulama örnekleri</h2><ul className="bullet">{service.examples.map(e=><li key={e}>{e}</li>)}</ul><Link className="text-link" href="/hizmetler">Tüm hizmetler →</Link></aside>
     </div></section>
+    {service.slug === "mimari-elemanlar" && <section className="section"><div className="wrap"><ArchitectureGallery /></div></section>}
   </main>;
 }

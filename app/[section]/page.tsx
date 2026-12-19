@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactBlock from "../contact-block";
+import ArchitectureGallery from "../architecture-gallery";
 import { services, siteUrl } from "../site-content";
 
 const pages = {
@@ -41,7 +42,7 @@ export default async function Section({ params }: Props) {
     {section === "iletisim" ? <ContactBlock /> :
     <section className="section soft"><div className="wrap">
       {section === "hizmetler" && <div className="service-grid">{services.map((s, i) => <Link className="service-card service-link" key={s.slug} href={"/hizmetler/" + s.slug}><span>{String(i + 1).padStart(2, "0")}</span><h2>{s.title}</h2><p>{s.description}</p><strong>Detayı incele →</strong></Link>)}</div>}
-      {section === "projeler" && <div className="service-grid">{services.filter((s)=>s.slug !== "ozel-uretim").map(s => <article key={s.slug} className="service-card"><h2>{s.title}</h2><ul className="bullet">{s.examples.map(e=><li key={e}>{e}</li>)}</ul><Link className="text-link" href={"/hizmetler/" + s.slug}>Üretim detayları →</Link></article>)}</div>}
+      {section === "projeler" && <><ArchitectureGallery /><div className="service-grid">{services.filter((s)=>s.slug !== "ozel-uretim").map(s => <article key={s.slug} className="service-card"><h2>{s.title}</h2><ul className="bullet">{s.examples.map(e=><li key={e}>{e}</li>)}</ul><Link className="text-link" href={"/hizmetler/" + s.slug}>Üretim detayları →</Link></article>)}</div></>}
       {section === "uretim" && <div className="service-grid">{steps.map(([n, title, desc]) => <article className="service-card" key={n}><span>{n}</span><h2>{title}</h2><p>{desc}</p></article>)}</div>}
       {section === "kurumsal" && <article className="about-copy stand-alone"><h2>Ölçüye özel üretim</h2><p>EPSLAM Yapı, Ferhatpaşa’daki üretim tesisinde EPS modelleme ve kesim, mimari profil, kabartmalı yüzey ve dekor elemanları için proje bazlı çalışır.</p><p>Parçanın nerede kullanılacağını ve nasıl teslim edileceğini baştan konuşarak tasarımı üretim koşullarına uyarlarız.</p><Link className="text-link" href="/uretim">Üretim adımları →</Link></article>}
       <div className="actions"><Link className="button" href="/iletisim">Projeniz için teklif alın</Link></div>
