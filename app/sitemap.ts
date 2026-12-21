@@ -6,7 +6,10 @@ import { allPages, pageLocales, pagePath, languageAlternates, type Page } from "
 function lastModified({ kind, id }: Page, locale: string) {
   if (kind === "contact" ||
       (locale === "en" && ((kind === "industry" && id === "hospitality-architectural-decor") || (kind === "method" && id === "glass"))) ||
-      (locale === "tr" && kind === "method" && id === "carbon")) return "2026-12-21";
+      (locale === "tr" && (["home", "workshop", "services"].includes(kind) ||
+        (kind === "industry" && id === "hospitality-architectural-decor") ||
+        (kind === "project" && ["decorative-entrance-arch", "classical-decorative-columns"].includes(id!)) ||
+        (kind === "method" && id === "carbon")))) return "2026-12-21";
   if (["home", "planning", "works", "contact", "industries", "industry"].includes(kind)) return "2026-12-17";
   if (kind === "gallery") return "2026-12-14";
   if (kind === "service" || kind === "services" || (kind === "method" && id === "glass")) return "2026-12-08";

@@ -44,6 +44,21 @@ const portfolioOrder = [
 function WorkCards({ locale, t, ids = portfolioOrder, select = false }: Props & { ids?: string[]; select?: boolean }) { const content = localizedContent(locale); return <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">{ids.map(id => { const project = getProject(id)!; const copy = content.projects[id]; return <article key={id} className="min-w-0"><Link href={pagePath(locale, { kind: "project", id })}><div className="relative aspect-[4/3] overflow-hidden bg-smoke/30"><Image src={project.image} alt={copy.gallery?.[0]?.alt || copy.title} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className={id === "astronaut-monkey-mascot" ? "object-contain" : "object-cover"} /></div><h3 className="mt-4 font-display text-2xl leading-tight">{copy.title} <span aria-hidden="true">↗</span></h3></Link>{select && <><p className="my-4 text-sm leading-7 text-ink/70">{copy.description}</p><SelectButton id={id} t={t} /></>}</article>; })}</div>; }
 function ArchiveCards({ locale, t }: Props) { const content = localizedContent(locale); return <section className="mt-14 border-t border-ink/15 pt-9"><h2 className="font-display text-3xl">{t.archive}</h2><div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{portfolioCategories.filter(c => c.published !== false).map(c => <Link key={c.slug} href={pagePath(locale, { kind: "archive", id: c.slug })}><div className="relative aspect-[16/10] overflow-hidden bg-smoke/30"><Image src={c.coverImage || getPortfolioImageSrc(c.images[0])} alt={content.archives[c.slug].title} fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" /></div><h3 className="mt-3 text-lg font-semibold">{content.archives[c.slug].title} <span aria-hidden="true">↗</span></h3></Link>)}</div></section>; }
 function ContactAside({ locale, t }: Props) { return <aside className="min-w-0 space-y-9"><section><h2 className="font-display text-2xl">{t.direct_contact}</h2><a className="mt-4 block break-all underline" dir="ltr" href={`mailto:${contactEmail}`}>{contactEmail}</a><a className="mt-4 block" dir="ltr" href="tel:+905436268969">+90 543 626 89 69</a><a className="mt-4 inline-block text-link" href={`https://wa.me/905436268969?text=${encodeURIComponent(t.whatsapp_message)}`}>WhatsApp ↗</a></section><section><h2 className="font-display text-2xl">{t.next_step}</h2><p className="mt-4 text-sm leading-7 text-ink/70">{t.next_step_intro}</p><Link className="text-link mt-4 inline-block" href={pagePath(locale, { kind: "services" })}>{t.explore_methods}</Link></section><section><h2 className="font-display text-2xl">{t.production_location}</h2><p className="mt-4 text-sm leading-7" dir="ltr">Karadeniz Caddesi No:131, Ferhatpaşa<br />Ataşehir, İstanbul, Türkiye</p><a className="text-link mt-4 inline-block" href="https://www.google.com/maps/dir/?api=1&destination=40.9906267%2C29.1683364">{t.map} ↗</a></section></aside>; }
+function CepheLink() {
+  const base = "https://www.ardicdf.com.tr/dis-cephe-dekoratif-elemanlari";
+  return <section className="mt-12 border-y border-ink/20 py-8">
+    <p className="eyebrow">Türkiye · Mimari imalat</p>
+    <h2 className="mt-3 font-display text-3xl md:text-4xl"><a href={base}>Dış cephe dekoratif elemanları</a></h2>
+    <p className="mt-4 max-w-3xl leading-8 text-ink/75">Taçkapıdaki CNC oyma kuşağı, saçak altındaki Selçuklu motifli kabartmayı ve pencere sövelerini aynı cephe akslarına göre hazırlıyoruz. Atölye örneklerini ve her imalat için istenen ölçüleri inceleyin.</p>
+    <div className="mt-5 flex flex-wrap gap-5">
+      <a className="text-link" href={base}>İmalat örnekleri ↗</a>
+      <a className="text-link" href={base + "/teknik-sartname"}>Teknik şartname ve numune kontrolü ↗</a>
+      <a className="text-link" href={base + "/sove-metraj-hesaplama"}>Söve metrajı hesaplayın ↗</a>
+      <a className="text-link" href="/tr/contact?facade=cephe#brief">Cephe teklifi isteyin →</a>
+    </div>
+  </section>;
+}
+
 export function LocalizedPage({ locale, page }: { locale: Locale; page: Page }) {
   const t = dictionary(locale), content = localizedContent(locale);
   const names = Object.fromEntries(Object.entries(content.projects).map(([id, copy]) => [id, copy.title]));
@@ -68,6 +83,7 @@ export function LocalizedPage({ locale, page }: { locale: Locale; page: Page }) 
     case "home": body = <>
       <HomeShowcase {...props} />
       <FeaturedProjects {...props} />
+      {locale === "tr" && <CepheLink />}
       <InternationalSummary {...props} />
       <ApplicationPaths {...props} />
       <CompactMethods {...props} />
@@ -119,5 +135,9 @@ export function LocalizedPage({ locale, page }: { locale: Locale; page: Page }) 
       </section>}
       {focus && <section className="mt-10 max-w-3xl border-t border-ink/15 pt-8"><h2 className="font-display text-3xl">{focus.title}</h2><div className="mt-5 space-y-4 leading-8 text-ink/75">{focus.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><ul className="mt-5 space-y-3">{focus.links.map(link => <li key={link.id}><Link className="text-link" href={pagePath(locale, link)}>{(link.kind === "project" ? content.projects[link.id] : content.archives[link.id]).title} ↗</Link></li>)}</ul></section>}{<><section className="mt-10 border-t border-ink/15 pt-8"><h2 className="font-display text-3xl">{t.industry_applications_title}</h2><div className="mt-6 grid gap-5 md:grid-cols-2">{copy.applications.map(item => <article key={item.title} className="border-t border-ink/15 pt-4"><h3 className="text-lg font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-ink/70">{item.description}</p></article>)}</div></section><section className="mt-10 border-t border-ink/15 pt-8"><h2 className="font-display text-3xl">{t.industry_checklist_title}</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2">{copy.checklist.map(item => <li key={item} className="border-s-2 border-bronze ps-3 text-sm leading-7">{item}</li>)}</ul></section></>}<WorkCards {...props} ids={portfolioOrder.filter(id => getProject(id)!.industries.includes(page.id!))} /><section className="mt-10"><h2 className="font-display text-3xl">{t.similar_brief}</h2><p className="mt-4 leading-8 text-ink/70">{t.brief_checklist}</p><Link className="button-primary mt-6" href={pagePath(locale, { kind: "contact" }) + `?industry=${page.id}#brief`}>{t.nav_contact}</Link></section></>; break; }
   }
-  return <main id="main-content" className={`page-shell ${page.kind === "home" ? "home-shell" : ""}`}>{body}</main>;
+  return <main id="main-content" className={`page-shell ${page.kind === "home" ? "home-shell" : ""}`}>{body}
+    {locale === "tr" && (page.kind === "services" || page.kind === "workshop" ||
+      (page.kind === "industry" && page.id === "hospitality-architectural-decor") ||
+      (page.kind === "project" && ["decorative-entrance-arch", "classical-decorative-columns"].includes(page.id!))) && <CepheLink />}
+  </main>;
 }
