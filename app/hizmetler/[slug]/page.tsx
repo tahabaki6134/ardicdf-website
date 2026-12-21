@@ -26,6 +26,6 @@ export default async function Detail({params}:Props) {
       <article className="about-copy"><h2>Nasıl çalışıyoruz?</h2><p>{service.detail}</p><h2>Teklif için ne gerekli?</h2><p>Ölçü, adet, kullanım yeri ve hedef teslim tarihini iletin. Varsa çizim, model veya referans görseli e-postanıza ekleyin.</p><Link className="button" href="/iletisim">Teklif iste</Link></article>
       <aside className="service-card"><h2>Uygulama örnekleri</h2><ul className="bullet">{service.examples.map(e=><li key={e}>{e}</li>)}</ul><Link className="text-link" href="/hizmetler">Tüm hizmetler →</Link></aside>
     </div></section>
-    {service.slug === "mimari-elemanlar" && <section className="section"><div className="wrap"><ArchitectureGallery /></div></section>}
+    {["mimari-elemanlar", "rolyef-dekor", "3d-strafor-modelleme"].includes(service.slug) && <section className="section"><div className="wrap"><ArchitectureGallery service={service.slug} /></div></section>}
   </main>;
 }
