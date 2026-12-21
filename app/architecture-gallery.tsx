@@ -17,6 +17,21 @@ const categories = [
         "slug": "beyaz-spiral-sutun",
         "title": "Beyaz spiral sütun",
         "alt": "Spiral yivlere sahip beyaz dekoratif sütun gövdesi."
+      },
+      {
+        "slug": "bitkisel-motifli-sutun",
+        "title": "Bitkisel motifli sütun",
+        "alt": "Bitkisel motiflerle bezenmiş dekoratif sütun."
+      },
+      {
+        "slug": "spiral-yivli-sutun-dis-mekan",
+        "title": "Spiral yivli sütun · tam görünüm",
+        "alt": "Spiral yivli dekoratif sütunun tam boy görünümü."
+      },
+      {
+        "slug": "spiral-yivli-sutun-atolye",
+        "title": "Spiral yivli sütun · atölye örneği",
+        "alt": "Atölye örneğinde spiral yivli dekoratif sütun gövdesi."
       }
     ],
     "service": "mimari-elemanlar"
@@ -39,6 +54,11 @@ const categories = [
         "slug": "ip-bordurlu-sutun-basligi",
         "title": "İp bordürlü sütun başlığı",
         "alt": "Halat görünümlü bordüre ve oymalı gövdeye sahip mavi sütun başlığı."
+      },
+      {
+        "slug": "yaprak-motifli-sutun-basligi",
+        "title": "Yaprak motifli sütun başlığı",
+        "alt": "Yaprak kabartmalı dekoratif sütun başlığı."
       }
     ],
     "service": "mimari-elemanlar"
@@ -81,6 +101,11 @@ const categories = [
         "slug": "aslan-basi-rolyef",
         "title": "Aslan başı rölyefi",
         "alt": "Renkli ve üç boyutlu aslan başı kabartması."
+      },
+      {
+        "slug": "kartal-armali-rolyef",
+        "title": "Kartal armalı rölyef",
+        "alt": "Kartal figürlü dekoratif arma kabartmasının yakın görünümü."
       }
     ]
   },
@@ -98,6 +123,45 @@ const categories = [
         "slug": "ham-eps-karakter",
         "title": "Ham EPS karakter modeli",
         "alt": "Uzun kulaklı, boyasız beyaz EPS karakter modeli."
+      },
+      {
+        "slug": "kurukafa-figuru",
+        "title": "Kurukafa figürü",
+        "alt": "Üç boyutlu dekoratif kurukafa formu."
+      }
+    ]
+  },
+  {
+    "category": "sus-havuzlari",
+    "title": "Dekoratif Süs Havuzları",
+    "service": "mimari-elemanlar",
+    "images": [
+      {
+        "slug": "katli-sus-havuzu",
+        "title": "Katlı süs havuzu",
+        "alt": "Kademeli çanaklara sahip dekoratif süs havuzu örneği."
+      }
+    ]
+  },
+  {
+    "category": "dekoratif-objeler",
+    "title": "Dekoratif Objeler",
+    "service": "ozel-uretim",
+    "images": [
+      {
+        "slug": "kivrimli-dekor-yakin",
+        "title": "Kıvrımlı dekor · detay",
+        "alt": "Kıvrımlı dekoratif parçanın form detayını gösteren yakın görünüm."
+      },
+      {
+        "slug": "tornali-dekoratif-obje",
+        "title": "Tornalı dekoratif obje",
+        "alt": "Torna ile biçimlendirilmiş dekoratif obje örneği."
+      },
+      {
+        "slug": "kivrimli-dekor-tam",
+        "title": "Kıvrımlı dekor · tam görünüm",
+        "alt": "Kıvrımlı dekoratif parçanın genel formu."
       }
     ]
   }
@@ -105,7 +169,8 @@ const categories = [
 const titles: Record<string, string> = {
   "mimari-elemanlar": "Mimari elemanlar",
   "rolyef-dekor": "Rölyef ve dekor",
-  "3d-strafor-modelleme": "3D EPS modeller"
+  "3d-strafor-modelleme": "3D EPS modeller",
+  "ozel-uretim": "Özel üretim objeler"
 };
 export default function ArchitectureGallery({service}: {service?: string} = {}){
   const visible = service ? categories.filter(category=>category.service === service) : categories;
