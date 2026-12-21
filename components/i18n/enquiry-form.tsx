@@ -26,6 +26,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
   const [files, setFiles] = useState<File[]>([]), [fileError, setFileError] = useState("");
   const [token, setToken] = useState(""), [scriptReady, setScriptReady] = useState(false), [verificationError, setVerificationError] = useState("");
   const [sending, setSending] = useState(false), [sent, setSent] = useState(false), [confirmationSent, setConfirmationSent] = useState(false);
+  const [submittedAt, setSubmittedAt] = useState("");
   const [hasComparison, setHasComparison] = useState(false);
   const [requestedProject, setRequestedProject] = useState("");
   const { selected, ready, setSelected, toggle } = useProjectSelection();
@@ -91,6 +92,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     busy.current = true; setSending(true);
     try {
       const result = await sendEnquiry({ ...form, language: locale, selectedProjects: selected, turnstileToken: token }, locale, 60_000, files);
+      setSubmittedAt(new Date().toISOString());
       setConfirmationSent(result.confirmationSent === true); setSent(true); setFiles([]); trackConversion("project_enquiry_success", { language: locale });
     } catch (cause) {
       if (cause instanceof EnquiryRequestError && cause.fields) setErrors(cause.fields);
@@ -100,7 +102,34 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     }
     finally { busy.current = false; setSending(false); }
   }
-  if (sent) return <section className="border border-ink/15 bg-white p-6 md:p-9"><h2 ref={successHeading} tabIndex={-1} className="font-display text-3xl">{t.success_title}</h2><p className="mt-4 leading-7">{t.success_body}</p><p className="mt-4 text-sm leading-6">{confirmationSent ? t.confirmation_sent : t.confirmation_failed}</p></section>;
+  function downloadEnquiry() {
+    // This is a local, user-initiated copy. Keep the message out of URLs and analytics.
+    const summary = [
+      "ARDIÇ Design & Fabrication", contactEmail, t.success_title,
+      t.sent_at + " · " + new Date(submittedAt).toLocaleString(locale) + " (" + submittedAt + ")",
+      t.fullName + " · " + form.fullName, t.email + " · " + form.email,
+      t.country + " · " + (countries.find(country => country.code === form.country)?.name || form.country),
+      (locale === "tr" ? "İmalat konusu" : t.projectType) + " · " + form.projectType,
+      "", t.message, form.message
+    ];
+    const file = new Blob(["\\uFEFF", summary.join("\\r\\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ARDIC-" + submittedAt.slice(0, 10) + ".txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  if (sent) return <section className="border border-ink/15 bg-white p-6 md:p-9"><h2 ref={successHeading} tabIndex={-1} className="font-display text-3xl">{t.success_title}</h2><p className="mt-4 leading-7">{t.success_body}</p><p className="mt-4 text-sm leading-6">{confirmationSent ? t.confirmation_sent : t.confirmation_failed}</p>
+    <div className="mt-6 border-y border-ink/15 py-4">
+      <p className="font-semibold">{form.projectType}</p>
+      <p className="mt-2 text-sm">{t.sent_at} · <time dateTime={submittedAt}>{new Date(submittedAt).toLocaleString(locale)}</time></p>
+      <button type="button" onClick={downloadEnquiry} className="button-secondary mt-5">{t.download_enquiry}</button>
+    </div>
+    <a className="mt-4 inline-block break-all underline" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+  </section>;
   return <form id="brief" onSubmit={submit} noValidate className="min-w-0 border border-ink/15 bg-white p-5 md:p-8">
     {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} onError={() => setVerificationError(t.error_verification)} />}
     <h2 className="font-display text-2xl md:text-3xl">{t.form_title}</h2><p className="mt-3 text-sm leading-7 text-ink/65">{t.form_intro}</p>
