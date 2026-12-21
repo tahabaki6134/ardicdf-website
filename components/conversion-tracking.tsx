@@ -7,7 +7,17 @@ import { conversionForHref } from "@/lib/conversion-events";
 type EventProperties = Record<string, string | number | boolean>;
 
 export function trackConversion(eventName: string, properties?: EventProperties) {
+  if (navigator.doNotTrack === "1" || "globalPrivacyControl" in navigator && navigator.globalPrivacyControl) return;
   try {
+    if (eventName !== "privacy_click") {
+      const scope = String(properties?.stage || properties?.location || "form");
+      const known = ["header", "footer", "floating", "form", "page", "validation", "verification", "response", "timeout", "network", "file_read"];
+      const context = window.location.pathname.includes("/dis-cephe-dekoratif-elemanlari") ? "facade" : known.includes(scope) ? scope : "page";
+      void fetch("/api/interaction", {
+        method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "origin",
+        headers: { "X-Ardic-Action": eventName, "X-Ardic-Context": context, "X-Ardic-Language": document.documentElement.lang.split("-")[0] }
+      }).catch(() => {});
+    }
     track(eventName, properties);
   } catch {
     // Analytics should never interfere with navigation or form behavior.

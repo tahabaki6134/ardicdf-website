@@ -16,6 +16,8 @@ import { contactEmail } from "@/lib/contact-details";
 import { trackConversion } from "../conversion-tracking";
 import { EnquiryRequestError, sendEnquiry } from "@/lib/enquiry-request";
 
+import { facadeItems } from "@/lib/i18n/facade-items";
+
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export function MultilingualEnquiry({ locale, t, methods, countries, projectNames, sectorNames }: { locale: Locale; t: Dictionary; methods: Record<string, string>; countries: { code: string; name: string }[]; projectNames: Record<string, string>; sectorNames: Record<string, string> }) {
   const [form, setForm] = useState({ ...initialEnquiry, projectType: t.unsure });
@@ -35,7 +37,8 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     const primaryId = methodFromQuery(params.get("method")), alternativeId = methodFromQuery(params.get("alternative"));
     const primary = primaryId ? methods[primaryId] : undefined, alternative = alternativeId ? methods[alternativeId] : undefined;
     const industry = params.get("industry") || "";
-    setForm(current => ({ ...current, projectType: primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
+    const facade = locale === "tr" ? facadeItems.find(item => item.id === params.get("facade")) : undefined;
+    setForm(current => ({ ...current, projectType: facade?.label || primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
     setHasComparison(Boolean(primary || alternative));
     const shared = parseSelectedProjects(params.get("selected"));
     const requested = getProject(params.get("project") || "")?.id || "";
@@ -43,7 +46,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     if (shared.length || requested) {
       setSelected(existing => [...(shared.length ? shared : existing), requested]);
     }
-  }, [methods, t.unsure, setSelected, ready]);
+  }, [locale, methods, t.unsure, setSelected, ready]);
   useEffect(() => {
     if (!siteKey || !scriptReady || !widget.current || !window.turnstile || sent) return;
     try {
@@ -107,17 +110,13 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
         <span>{sectorNames[form.industry]}</span>
         <button type="button" className="min-h-11 shrink-0 underline" onClick={removeSector}>{t.remove}</button>
       </div>}
-      {field("message", { required: true, placeholder: t.message_hint })}
+      {field("message", { required: true, placeholder: locale === "tr" && facadeItems.some(item => item.label === form.projectType) ? "Örneğin 12 oval söve, yaklaşık 150 cm genişlik, montaj yeri ve teslim tarihi. Varsa cephe paftanızı ekleyin." : t.message_hint })}
       <div className="grid gap-5 sm:grid-cols-2">{field("fullName", { required: true })}{field("email", { type: "email", required: true })}</div>
       <div className="grid items-end gap-5 sm:grid-cols-2">
         {field("phone", { type: "tel", optional: true })}
         <div className="min-w-0"><label htmlFor="enquiry-country" className="text-sm font-semibold">{t.country} *</label><select id="enquiry-country" name="country" required value={form.country} onChange={e => update("country", e.target.value)} className="field mt-2" aria-invalid={!!errors.country} aria-describedby={errors.country ? "country-error" : undefined}><option value="">{t.country_choose}</option>{countries.map(c => <option value={c.code} key={c.code}>{c.name}</option>)}</select>{errors.country && <p className="mt-2 text-sm text-red-800" id="country-error">{errors.country}</p>}</div>
       </div>
-      <div className="grid items-end gap-5 sm:grid-cols-2">
-        {field("projectLocation", { optional: true })}
-        {field("targetDeliveryDate", { type: "date", optional: true })}
-      </div>
-      <label className="block text-sm font-semibold">{t.projectType}<select className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option>{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}<option>{t.other}</option></select></label>
+      <label className="block text-sm font-semibold">{locale === "tr" ? "İmalat konusu" : t.projectType}<select className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option>{locale === "tr" && <optgroup label="Dış cephe">{facadeItems.map(item => <option key={item.id}>{item.label}</option>)}</optgroup>}{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}<option>{t.other}</option></select></label>
       {hasComparison && field("materialPreference")}
       {selected.length > 0 && <div><p className="text-sm font-semibold">{t.nav_selection}</p><ul className="mt-2 space-y-2">{selected.map(id => <li key={id} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><span>{projectNames[id]}</span><button type="button" onClick={() => toggleReference(id)} className="min-h-11 shrink-0 px-2 underline">{t.remove}</button></li>)}</ul></div>}
       {requestedProject && !selected.includes(requestedProject) && (
@@ -129,8 +128,13 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
         </div>
       )}
       <div><label className="button-secondary cursor-pointer" htmlFor="enquiry-files">{t.files}</label><input id="enquiry-files" type="file" multiple accept={attachmentAccept} aria-label={t.files} aria-describedby={fileError ? "file-help file-error" : "file-help"} className="sr-only" onChange={e => { const next = [...files, ...Array.from(e.target.files || [])]; e.target.value = ""; if (next.length > MAX_ATTACHMENTS || next.reduce((sum, file) => sum + file.size, 0) > MAX_ATTACHMENT_BYTES || next.some(file => !file.size || !/\.(pdf|jpe?g|png|webp)$/i.test(file.name) || file.name.length > 180)) { setFileError(t.error_files); return; } setFiles(next); setFileError(""); }} /><p id="file-help" className="mt-2 text-xs leading-6 text-ink/65">{t.files_help}</p>{files.length > 0 && <p role="status" className="mt-3 text-xs text-ink/70">{t.files_usage.replace("{count}", String(files.length)).replace("{size}", new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(files.reduce((sum, file) => sum + file.size, 0) / 1_000_000))}</p>}{files.length > 0 && <ul className="mt-3 space-y-2">{files.map((file, index) => <li key={`${file.name}-${index}`} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><bdi className="break-all">{file.name}</bdi><button type="button" className="min-h-11 shrink-0 px-2 underline" aria-label={`${t.remove} ${file.name}`} onClick={() => { setFiles(current => current.filter((_, i) => i !== index)); setFileError(""); }}>{t.remove}</button></li>)}</ul>}{fileError && <p id="file-error" role="alert" className="mt-2 text-sm text-red-800">{fileError} <button type="button" className="underline" onClick={() => setFileError("")}>{t.continue_files}</button></p>}</div>
+      <details ref={details} className="border-y border-ink/15 py-4"><summary className="cursor-pointer py-2 text-sm font-semibold">{t.optional_details} ({t.optional})</summary><div className="mt-5 space-y-5">
+      <div className="grid items-end gap-5 sm:grid-cols-2">
+        {field("projectLocation", { optional: true })}
+        {field("targetDeliveryDate", { type: "date", optional: true })}
+      </div>
       {field("referenceLink", { type: "url", placeholder: "https://…" })}
-      <details ref={details} className="border-y border-ink/15 py-4"><summary className="cursor-pointer py-2 text-sm font-semibold">{t.optional_details} ({t.optional})</summary><div className="mt-5 space-y-5"><div className="grid gap-5 sm:grid-cols-2">{field("company")}{field("quantity")}</div>{field("approximateDimensions", { placeholder: t.dimensions_hint })}{field("intendedUse", { placeholder: t.intended_use_hint })}{field("budgetRange", { placeholder: t.budget_hint })}{!hasComparison && field("materialPreference")}{field("targetFinish")}<label className="block text-sm font-semibold">{t.installationSupport}<select className="field mt-2" value={form.installationSupport} onChange={e => update("installationSupport", e.target.value)}><option value="">{t.scope_discuss}</option>{[t.scope_all, t.scope_make, t.scope_ship].map(value => <option key={value}>{value}</option>)}</select></label><label className="block text-sm font-semibold">{t.confidentiality}<select className="field mt-2" value={form.confidentiality} onChange={e => update("confidentiality", e.target.value)}><option value="">{t.nda_standard}</option><option>{t.nda_required}</option></select></label><p className="text-xs leading-6 text-ink/65">{t.nda_note}</p></div></details>
+      <div className="grid gap-5 sm:grid-cols-2">{field("company")}{field("quantity")}</div>{field("approximateDimensions", { placeholder: t.dimensions_hint })}{field("intendedUse", { placeholder: t.intended_use_hint })}{field("budgetRange", { placeholder: t.budget_hint })}{!hasComparison && field("materialPreference")}{field("targetFinish")}<label className="block text-sm font-semibold">{t.installationSupport}<select className="field mt-2" value={form.installationSupport} onChange={e => update("installationSupport", e.target.value)}><option value="">{t.scope_discuss}</option>{[t.scope_all, t.scope_make, t.scope_ship].map(value => <option key={value}>{value}</option>)}</select></label><label className="block text-sm font-semibold">{t.confidentiality}<select className="field mt-2" value={form.confidentiality} onChange={e => update("confidentiality", e.target.value)}><option value="">{t.nda_standard}</option><option>{t.nda_required}</option></select></label><p className="text-xs leading-6 text-ink/65">{t.nda_note}</p></div></details>
       <div ref={widget} tabIndex={-1} aria-label={t.verification_required} className="min-h-[140px] max-w-full" dir="ltr" />
       {!siteKey && <p role="status" className="text-sm leading-7 text-red-800">{t.error_unavailable}</p>}
       {verificationError && <p role="alert" className="text-sm leading-7 text-red-800">{verificationError} <button type="button" className="min-h-11 px-2 underline" onClick={() => { if (widgetId.current) window.turnstile?.reset(widgetId.current); setToken(""); }}>{t.retry}</button></p>}

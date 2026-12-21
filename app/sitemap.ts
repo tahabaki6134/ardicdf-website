@@ -3,7 +3,10 @@ import { reliefProjectIds } from "@/lib/i18n/relief-projects";
 import { locales, siteOrigin } from "@/lib/i18n/locales";
 import { allPages, pageLocales, pagePath, languageAlternates, type Page } from "@/lib/i18n/routes";
 
-function lastModified({ kind, id }: Page) {
+function lastModified({ kind, id }: Page, locale: string) {
+  if (kind === "contact" ||
+      (locale === "en" && ((kind === "industry" && id === "hospitality-architectural-decor") || (kind === "method" && id === "glass"))) ||
+      (locale === "tr" && kind === "method" && id === "carbon")) return "2026-12-21";
   if (["home", "planning", "works", "contact", "industries", "industry"].includes(kind)) return "2026-12-17";
   if (kind === "gallery") return "2026-12-14";
   if (kind === "service" || kind === "services" || (kind === "method" && id === "glass")) return "2026-12-08";
@@ -21,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(page => page.kind !== "selection" && pageLocales(page).includes(locale))
     .map(page => ({
       url: siteOrigin + pagePath(locale, page),
-      lastModified: lastModified(page),
+      lastModified: lastModified(page, locale),
       changeFrequency: "monthly" as const,
       priority: page.kind === "home" ? 1 : page.kind === "method" ? 0.9 : 0.7,
       alternates: { languages: Object.fromEntries(Object.entries(languageAlternates(page)).map(([key, path]) => [key, siteOrigin + path])) }

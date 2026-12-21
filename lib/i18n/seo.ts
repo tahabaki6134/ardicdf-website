@@ -33,6 +33,18 @@ export function pageMetadata(locale: Locale, page: Page): Metadata {
   if (page.kind === "archive") { title = content.archives[page.id!].title; description = title + ". " + t.archive_intro; }
   if (page.kind === "industry") { const copy = content.industries[page.id!]; title = copy.title; description = copy.description; }
   if (page.kind === "country") { const copy = countryPages.find(p => p.locale === locale && p.country === page.id)!; title = copy.title; description = copy.description; }
+  if (page.kind === "method" && page.id === "carbon" && locale === "tr") {
+    title = "Özel Karbon Fiber Parça Üretimi ve İhracat Hazırlığı";
+    description = "Karbon fiber kabuk ve kapaklar için kalıp, yüzey, bağlantı ve sevkiyat planı. Numune ve seri üretim teklifinde hangi ölçüler gerekir?";
+  }
+  if (page.kind === "method" && page.id === "glass" && locale === "en") {
+    title = "GRP Manufacturing & Custom Fiberglass Fabrication in Turkey";
+    description = "Custom GRP shells, moulds and sculptural panels made in Istanbul. Compare tooling, finishes and repeat quantities, then send a drawing for a fabrication quote.";
+  }
+  if (page.kind === "industry" && page.id === "hospitality-architectural-decor" && locale === "en") {
+    title = "Architectural Decor for Hotels, Restaurants & Facades";
+    description = "From a carved entrance arch to repeat relief panels, see how our Istanbul workshop sets out, samples and packs custom architectural elements for installation.";
+  }
   const url = siteOrigin + pagePath(locale, page);
   const projectImage = page.kind === "home" ? getProject("sculptural-reception-interior") : page.kind === "project" ? getProject(page.id!) : undefined;
   const cover = projectImage?.image ?? (page.kind === "industry" ? getIndustry(page.id!)?.image : undefined);
