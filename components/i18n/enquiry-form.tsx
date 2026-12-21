@@ -26,6 +26,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
   const [files, setFiles] = useState<File[]>([]), [fileError, setFileError] = useState("");
   const [token, setToken] = useState(""), [scriptReady, setScriptReady] = useState(false), [verificationError, setVerificationError] = useState("");
   const [sending, setSending] = useState(false), [sent, setSent] = useState(false), [confirmationSent, setConfirmationSent] = useState(false);
+  const [fileNames, setFileNames] = useState<string[]>([]);
   const [submittedAt, setSubmittedAt] = useState("");
   const [hasComparison, setHasComparison] = useState(false);
   const [requestedProject, setRequestedProject] = useState("");
@@ -92,6 +93,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     busy.current = true; setSending(true);
     try {
       const result = await sendEnquiry({ ...form, language: locale, selectedProjects: selected, turnstileToken: token }, locale, 60_000, files);
+      setFileNames(files.map(file => file.name));
       setSubmittedAt(new Date().toISOString());
       setConfirmationSent(result.confirmationSent === true); setSent(true); setFiles([]); trackConversion("project_enquiry_success", { language: locale });
     } catch (cause) {
@@ -110,9 +112,15 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
       t.fullName + " · " + form.fullName, t.email + " · " + form.email,
       t.country + " · " + (countries.find(country => country.code === form.country)?.name || form.country),
       (locale === "tr" ? "İmalat konusu" : t.projectType) + " · " + form.projectType,
+      ...(["company", "phone", "projectLocation", "targetDeliveryDate", "quantity", "approximateDimensions",
+        "intendedUse", "budgetRange", "materialPreference", "targetFinish", "installationSupport",
+        "confidentiality", "referenceLink"] as const).filter(key => form[key]).map(key => label(key) + " · " + form[key]),
+      ...(form.industry ? [sectorNames[form.industry] || form.industry] : []),
+      ...(selected.length ? [t.nav_selection + " · " + selected.map(id => projectNames[id]).join(", ")] : []),
+      ...fileNames.map(name => "• " + name),
       "", t.message, form.message
     ];
-    const file = new Blob(["\\uFEFF", summary.join("\\r\\n")], { type: "text/plain;charset=utf-8" });
+    const file = new Blob(["\uFEFF", summary.join("\r\n")], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
