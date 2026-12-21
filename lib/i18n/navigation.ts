@@ -1,7 +1,6 @@
-import { facadeItems } from "./facade-items";
 import { getIndustry } from "../industries";
 import { getProject, parseSelectedProjects } from "../projects";
-import type { Locale } from "./locales";
+import { domestic, internationalOrigin, type Locale } from "./locales";
 import { pageLocales, pagePath, parsePublicPath, routeMethodIds } from "./routes";
 
 export function methodFromQuery(value: string | null) {
@@ -42,8 +41,6 @@ export function languagePath(pathname: string, locale: Locale, params = new URLS
   if (project && getProject(project)) query.set("project", project);
   const industry = params.get("industry");
   if (industry && getIndustry(industry)) query.set("industry", industry);
-  const facade = params.get("facade");
-  if (facade && page?.kind === "contact" && facadeItems.some(item => item.id === facade)) query.set("facade", facade);
   const fragment = ["#brief", "#methods", "#featured-projects", "#project-delivery"].includes(hash) ? hash : "";
-  return path + (query.size ? "?" + query : "") + fragment;
+  return (domestic && locale !== "tr" ? internationalOrigin : "") + path + (query.size ? "?" + query : "") + fragment;
 }

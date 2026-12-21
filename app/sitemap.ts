@@ -5,6 +5,7 @@ import { allPages, pageLocales, pagePath, languageAlternates, type Page } from "
 
 function lastModified({ kind, id }: Page, locale: string) {
   if (kind === "contact" ||
+      (["tr", "en"].includes(locale) && (["planning", "about", "workshop"].includes(kind) || (kind === "method" && ["glass", "carbon", "wood"].includes(id!)))) ||
       (locale === "en" && ((kind === "industry" && id === "hospitality-architectural-decor") || (kind === "method" && id === "glass"))) ||
       (locale === "tr" && (["home", "workshop", "services"].includes(kind) ||
         (kind === "industry" && id === "hospitality-architectural-decor") ||

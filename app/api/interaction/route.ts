@@ -2,7 +2,7 @@
 // Never log an unvalidated field, a URL, a customer identifier or the request body.
 const actions = new Set(["phone_click", "email_click", "whatsapp_click", "start_project_click",
   "project_enquiry_start", "project_enquiry_success", "project_enquiry_error"]);
-const contexts = new Set(["header", "footer", "page", "floating", "facade", "form",
+const contexts = new Set(["header", "footer", "page", "floating", "form",
   "validation", "verification", "response", "timeout", "network", "file_read"]);
 
 export async function POST(request: Request) {

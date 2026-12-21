@@ -16,7 +16,6 @@ import { contactEmail } from "@/lib/contact-details";
 import { trackConversion } from "../conversion-tracking";
 import { EnquiryRequestError, sendEnquiry } from "@/lib/enquiry-request";
 
-import { facadeItems } from "@/lib/i18n/facade-items";
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export function MultilingualEnquiry({ locale, t, methods, countries, projectNames, sectorNames }: { locale: Locale; t: Dictionary; methods: Record<string, string>; countries: { code: string; name: string }[]; projectNames: Record<string, string>; sectorNames: Record<string, string> }) {
@@ -39,8 +38,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     const primaryId = methodFromQuery(params.get("method")), alternativeId = methodFromQuery(params.get("alternative"));
     const primary = primaryId ? methods[primaryId] : undefined, alternative = alternativeId ? methods[alternativeId] : undefined;
     const industry = params.get("industry") || "";
-    const facade = locale === "tr" ? facadeItems.find(item => item.id === params.get("facade")) : undefined;
-    setForm(current => ({ ...current, projectType: facade?.label || primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
+    setForm(current => ({ ...current, projectType: primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
     setHasComparison(Boolean(primary || alternative));
     const shared = parseSelectedProjects(params.get("selected"));
     const requested = getProject(params.get("project") || "")?.id || "";
@@ -111,7 +109,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
       t.sent_at + " · " + new Date(submittedAt).toLocaleString(locale) + " (" + submittedAt + ")",
       t.fullName + " · " + form.fullName, t.email + " · " + form.email,
       t.country + " · " + (countries.find(country => country.code === form.country)?.name || form.country),
-      (locale === "tr" ? "İmalat konusu" : t.projectType) + " · " + form.projectType,
+      t.projectType + " · " + form.projectType,
       ...(["company", "phone", "projectLocation", "targetDeliveryDate", "quantity", "approximateDimensions",
         "intendedUse", "budgetRange", "materialPreference", "targetFinish", "installationSupport",
         "confidentiality", "referenceLink"] as const).filter(key => form[key]).map(key => label(key) + " · " + form[key]),
@@ -147,13 +145,13 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
         <span>{sectorNames[form.industry]}</span>
         <button type="button" className="min-h-11 shrink-0 underline" onClick={removeSector}>{t.remove}</button>
       </div>}
-      {field("message", { required: true, placeholder: locale === "tr" && facadeItems.some(item => item.label === form.projectType) ? "Üretilecek mimari detayı, uygulama yerini ve hedef teslim tarihini paylaşın. Varsa çiziminizi veya referans görselinizi ekleyin." : t.message_hint })}
+      {field("message", { required: true, placeholder: t.message_hint })}
       <div className="grid gap-5 sm:grid-cols-2">{field("fullName", { required: true })}{field("email", { type: "email", required: true })}</div>
       <div className="grid items-end gap-5 sm:grid-cols-2">
         {field("phone", { type: "tel", optional: true })}
         <div className="min-w-0"><label htmlFor="enquiry-country" className="text-sm font-semibold">{t.country} *</label><select id="enquiry-country" name="country" required value={form.country} onChange={e => update("country", e.target.value)} className="field mt-2" aria-invalid={!!errors.country} aria-describedby={errors.country ? "country-error" : undefined}><option value="">{t.country_choose}</option>{countries.map(c => <option value={c.code} key={c.code}>{c.name}</option>)}</select>{errors.country && <p className="mt-2 text-sm text-red-800" id="country-error">{errors.country}</p>}</div>
       </div>
-      <label className="block text-sm font-semibold">{locale === "tr" ? "İmalat konusu" : t.projectType}<select className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option>{locale === "tr" && <optgroup label="Dış cephe">{facadeItems.map(item => <option key={item.id}>{item.label}</option>)}</optgroup>}{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}<option>{t.other}</option></select></label>
+      <label className="block text-sm font-semibold">{t.projectType}<select className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option>{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}<option>{t.other}</option></select></label>
       {hasComparison && field("materialPreference")}
       {selected.length > 0 && <div><p className="text-sm font-semibold">{t.nav_selection}</p><ul className="mt-2 space-y-2">{selected.map(id => <li key={id} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><span>{projectNames[id]}</span><button type="button" onClick={() => toggleReference(id)} className="min-h-11 shrink-0 px-2 underline">{t.remove}</button></li>)}</ul></div>}
       {requestedProject && !selected.includes(requestedProject) && (

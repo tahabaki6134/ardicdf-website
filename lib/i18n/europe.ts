@@ -10,6 +10,16 @@ type DeliveryCopy = {
 // Destination guidance for European buyers. The examples are planning
 // questions, separate from the portfolio of completed projects.
 const guides: Partial<Record<Locale, DeliveryCopy>> = {
+  tr: {
+    title: "İstanbul’dan Avrupa’ya proje teslimi",
+    meta: "İstanbul’da sahne dekorları, dev reklam objeleri, heykeller ve projeye özel mobilyalar üretiyoruz. Projelerimizi inceleyin, imalat için teklif isteyin.",
+    checklist: "Teslimat fiyatını etkileyen üç ayrıntı",
+    examples: [
+      { title: "Kurulum saati belli bir sahne dekoru", text: "Gösteri tarihiyle birlikte aracın alana girebileceği saatleri paylaşın. Mekân randevuyla çalışıyorsa rezervasyonu ve boşaltmayı kimin üstleneceğini belirtin.", industry: "events-exhibitions" },
+      { title: "Üst kata çıkacak bir karşılama bankosu", text: "Asansör kapısını, kabin derinliğini ve koridorun en dar dönüşünü ölçün. Taşıma yolunun fotoğrafıyla bankoyu nereden böleceğimizi ve ek yerlerini nasıl gizleyeceğimizi planlayabiliriz.", industry: "hospitality-architectural-decor" },
+      { title: "Birden fazla mağazada kullanılacak bir stand", text: "Teslimat sırasına göre posta kodlarını ve her mağazaya gidecek adedi yazın. Stand başka mağazalara da taşınacaksa tekrar kullanılabilen sandıkları ve yerinde montajı birlikte planlayalım.", industry: "retail-brand-activations" }
+    ]
+  },
   en: {
     title: "Project delivery from Istanbul to Europe",
     meta: "Stage sets, giant props and bespoke interiors made in Istanbul for European agencies and architects. Explore projects and request a fabrication quote.",

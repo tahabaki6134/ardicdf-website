@@ -3,7 +3,7 @@ import { dictionary } from "./dictionary";
 import { localizedContent } from "./content";
 import { methodCopy } from "./methods";
 import { pagePath, languageAlternates, type Page } from "./routes";
-import { siteOrigin, type Locale } from "./locales";
+import { internationalOrigin, siteOrigin, type Locale } from "./locales";
 import { visibilityCopy } from "./visibility-services";
 import { countryPages } from "./country-pages";
 import { europeanGuide } from "./europe";
@@ -49,6 +49,6 @@ export function pageMetadata(locale: Locale, page: Page): Metadata {
   const projectImage = page.kind === "home" ? getProject("sculptural-reception-interior") : page.kind === "project" ? getProject(page.id!) : undefined;
   const cover = projectImage?.image ?? (page.kind === "industry" ? getIndustry(page.id!)?.image : undefined);
   const image = cover ? { url: siteOrigin + cover, alt: projectImage ? content.projects[projectImage.id].title : title } : { url: `${siteOrigin}/og-image.png`, width: 1200, height: 630, alt: "ARDIÇ Design & Fabrication" };
-  const languages = Object.fromEntries(Object.entries(languageAlternates(page)).map(([key, path]) => [key, siteOrigin + path]));
+  const languages = Object.fromEntries(Object.entries(languageAlternates(page)).map(([key, path]) => [key, (key === "tr" ? siteOrigin : internationalOrigin) + path]));
   return { title: `${title} | ARDIÇ`, description, alternates: { canonical: url, languages }, robots: process.env.VERCEL_ENV === "preview" || page.kind === "selection" ? { index: false, follow: page.kind === "selection" } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }, openGraph: { type: "website", title: `${title} | ARDIÇ`, description, url, locale: graphLocales[locale], siteName: "ARDIÇ Design & Fabrication", images: [image] }, twitter: { card: "summary_large_image", title: `${title} | ARDIÇ`, description, images: [image.url] } };
 }
