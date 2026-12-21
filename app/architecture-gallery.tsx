@@ -182,6 +182,11 @@ const categories = [
         "slug": "yivli-heykelsi-vazo",
         "title": "Yivli heykelsi vazo",
         "alt": "Belirgin yivlere sahip heykelsi dekoratif vazo modeli."
+      },
+      {
+        "slug": "dalga-yivli-dekoratif-govde",
+        "title": "Dalga yivli dekoratif gövde",
+        "alt": "Dalga biçiminde yivlerle işlenmiş dekoratif gövde örneği."
       }
     ]
   }
