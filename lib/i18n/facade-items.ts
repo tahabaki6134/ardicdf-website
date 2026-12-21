@@ -5,8 +5,5 @@ export const facadeItems = [
   { id: "bordur", label: "Selçuklu motifli saçak altı rölyef bordürü" },
   { id: "tackapi", label: "Selçuklu motifli kademeli taçkapı" },
   { id: "kose", label: "Şaşırtmalı köşe taşı" },
-  { id: "panel", label: "Çift levhalı kat arası motif paneli" },
-  { id: "duz", label: "Düz başlıklı pencere sövesi" },
-  { id: "oval", label: "Oval başlıklı pencere sövesi" },
-  { id: "denizlik", label: "Mermerle bütünleşen dekoratif denizlik" }
+  { id: "panel", label: "Çift levhalı kat arası motif paneli" }
 ];

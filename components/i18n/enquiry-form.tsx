@@ -147,7 +147,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
         <span>{sectorNames[form.industry]}</span>
         <button type="button" className="min-h-11 shrink-0 underline" onClick={removeSector}>{t.remove}</button>
       </div>}
-      {field("message", { required: true, placeholder: locale === "tr" && facadeItems.some(item => item.label === form.projectType) ? "Örneğin 12 oval söve, yaklaşık 150 cm genişlik, montaj yeri ve teslim tarihi. Varsa cephe paftanızı ekleyin." : t.message_hint })}
+      {field("message", { required: true, placeholder: locale === "tr" && facadeItems.some(item => item.label === form.projectType) ? "Üretilecek mimari detayı, uygulama yerini ve hedef teslim tarihini paylaşın. Varsa çiziminizi veya referans görselinizi ekleyin." : t.message_hint })}
       <div className="grid gap-5 sm:grid-cols-2">{field("fullName", { required: true })}{field("email", { type: "email", required: true })}</div>
       <div className="grid items-end gap-5 sm:grid-cols-2">
         {field("phone", { type: "tel", optional: true })}
