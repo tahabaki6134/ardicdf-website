@@ -32,6 +32,16 @@ const categories = [
         "slug": "spiral-yivli-sutun-atolye",
         "title": "Spiral yivli sütun · atölye örneği",
         "alt": "Atölye örneğinde spiral yivli dekoratif sütun gövdesi."
+      },
+      {
+        "slug": "kalin-burgu-sutun",
+        "title": "Kalın burgu sütun",
+        "alt": "Belirgin burgu çizgilerine sahip kalın dekoratif sütun."
+      },
+      {
+        "slug": "oyma-motifli-spiral-sutun",
+        "title": "Oyma motifli spiral sütun",
+        "alt": "Spiral formu oyma motiflerle bezenmiş dekoratif sütun."
       }
     ],
     "service": "mimari-elemanlar"
@@ -162,6 +172,16 @@ const categories = [
         "slug": "kivrimli-dekor-tam",
         "title": "Kıvrımlı dekor · tam görünüm",
         "alt": "Kıvrımlı dekoratif parçanın genel formu."
+      },
+      {
+        "slug": "klasik-dekoratif-vazo",
+        "title": "Klasik dekoratif vazo",
+        "alt": "Klasik gövdeli dekoratif vazo modeli."
+      },
+      {
+        "slug": "yivli-heykelsi-vazo",
+        "title": "Yivli heykelsi vazo",
+        "alt": "Belirgin yivlere sahip heykelsi dekoratif vazo modeli."
       }
     ]
   }
