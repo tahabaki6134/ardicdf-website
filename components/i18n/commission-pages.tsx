@@ -60,7 +60,7 @@ export function CommissionPage({ locale, t, id }: Props & { id: ServiceId }) {
     <section className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] xl:gap-14">
       <div className="min-w-0">
         <Link className="eyebrow" href={pagePath(locale, { kind:"workshop" })}>{t.nav_workshop} · İstanbul</Link>
-        <h1 className="mt-4 hyphens-auto font-display text-4xl leading-tight sm:text-5xl xl:text-6xl">{copy.title}</h1>
+        <h1 className={`mt-4 text-balance font-display text-4xl leading-tight sm:text-5xl xl:text-6xl ${locale === "de" ? "hyphens-auto" : "hyphens-manual"}`}>{copy.title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/80">{copy.description}</p>
         <div className="mt-7 flex flex-wrap items-center gap-5">
           <Link className="button-primary" href={href}>{t.nav_contact} ↗</Link>
