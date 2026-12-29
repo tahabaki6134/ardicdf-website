@@ -1,3 +1,4 @@
+import { commissions } from "@/lib/i18n/commissions";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/locales";
@@ -24,7 +25,7 @@ export function HomeShowcase({ locale, t }: Props) {
       </div>
     </div>
     <Link href={pagePath(locale, { kind: "project", id: stage })} className="studio-photo">
-      <Image src={concertDetailImages[1]} alt={stageTitle} fill priority sizes="(min-width: 1440px) 806px, (min-width: 900px) 56vw, 100vw" className="object-cover" />
+      <Image src={concertDetailImages[1]} alt={commissions(locale).rockPhotos[3]} fill priority sizes="(min-width: 1440px) 806px, (min-width: 900px) 56vw, 100vw" className="object-cover" />
       <span className="studio-caption">{stageTitle}<span aria-hidden="true">↗</span></span>
     </Link>
   </section>;
@@ -32,7 +33,7 @@ export function HomeShowcase({ locale, t }: Props) {
 
 export function FeaturedProjects({ locale, t }: Props) {
   const { projects } = localizedContent(locale);
-  const featured = ["sculptural-reception-interior", "cosmetic-bottle-display-props", "ornamental-elephant-sculpture"];
+  const featured = ["plaster-wall-relief", "farmasi-boss-trip", "cosmetic-bottle-display-props"];
   return <section id="featured-projects" className="mt-12 md:mt-16" aria-labelledby="featured-title">
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
       <h2 id="featured-title" className="font-display text-4xl tracking-tight md:text-5xl">{t.works_title}</h2>
@@ -44,7 +45,7 @@ export function FeaturedProjects({ locale, t }: Props) {
         const copy = projects[id];
         return <Link key={id} className="group col-span-1 min-w-0 first:col-span-2 md:first:col-span-1" href={pagePath(locale, { kind: "project", id })}>
           <div className={`relative overflow-hidden bg-smoke/40 md:h-[min(30vw,378px)] ${index === 0 ? "aspect-[16/10]" : "aspect-[4/5]"} md:aspect-auto`}>
-            <Image src={project.image} alt={copy.gallery?.[0]?.alt || copy.title} fill sizes={index === 0 ? "(min-width: 1280px) 528px, (min-width: 768px) 44vw, 100vw" : "(min-width: 1280px) 320px, (min-width: 768px) 27vw, 48vw"} className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
+            <Image src={project.image} alt={copy.gallery?.[0]?.alt || commissions(locale).props.alt} fill sizes={index === 0 ? "(min-width: 1280px) 528px, (min-width: 768px) 44vw, 100vw" : "(min-width: 1280px) 320px, (min-width: 768px) 27vw, 48vw"} className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" />
           </div>
           <h3 className="mt-3 flex justify-between gap-2 text-sm font-semibold leading-6 group-hover:text-bronze md:text-base">{copy.title}<span aria-hidden="true">↗</span></h3>
         </Link>;

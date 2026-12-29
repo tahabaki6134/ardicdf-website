@@ -55,7 +55,7 @@ body {
     @apply text-base font-semibold text-bronze underline decoration-bronze/35 underline-offset-4 transition hover:text-ink;
   }
   .field {
-    @apply block min-h-12 w-full min-w-0 rounded-none border border-ink/25 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/50 focus:border-bronze focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-bronze;
+    @apply block min-h-12 w-full min-w-0 rounded-none border border-ink/25 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/65 focus:border-bronze focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-bronze;
   }
 }
 
@@ -184,3 +184,15 @@ body:has(.selection-bar, #brief:focus-within, #mobile-navigation) .quick-contact
   body:has(input:focus, select:focus, textarea:focus) .quick-contact { display:none; }
 }
 @media print { .quick-contact { display:none; } }
+
+:where(a, button, select, input, textarea, summary):focus-visible {
+  outline: 3px solid #95632d;
+  outline-offset: 3px;
+}
+:where(h1, h2, h3, label, .text-link, .button-primary, .button-secondary) { overflow-wrap: anywhere; }
+#brief :where(input, textarea, select), #examples { scroll-margin-top: 7rem; }
+#brief .field { max-width: 100%; }
+@media (max-width: 359px) {
+  #brief { padding-inline: .85rem; }
+  header .language-select { min-width: 3.5rem; }
+}

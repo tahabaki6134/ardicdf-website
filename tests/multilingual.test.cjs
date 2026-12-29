@@ -91,7 +91,9 @@ test('reception project has complete localized evidence, valid routes and enquir
     assert.equal(delivery[locale].steps.length,6);assert.equal(delivery[locale].faqs.length,4);
     const page={kind:'project',id};
     assert.deepEqual(parsePublicPath(pagePath(locale,page)).page,page);
-    assert.equal(pageMetadata(locale,{kind:'home'}).openGraph.images[0].url,siteOrigin+project.image);
+    assert.equal(pageMetadata(locale,page).openGraph.images[0].url,siteOrigin+project.image);
+    const hero=projects.find(p=>p.id==='modular-artificial-rock-concert-environment');
+    assert.equal(pageMetadata(locale,{kind:'home'}).openGraph.images[0].url,siteOrigin+hero.image);
   }
 });
 
@@ -103,12 +105,14 @@ test('canonical URLs and reciprocal language alternates resolve to equivalent pa
     assert.deepEqual(resolvePage(locale,slug),page,url);
     const meta=pageMetadata(locale,page);
     assert.equal(meta.alternates.canonical,siteOrigin+url);
-    assert.equal(Object.keys(meta.alternates.languages).length,7);
+    const regional = !['contact','selection'].includes(page.kind);
+    assert.equal(Object.keys(meta.alternates.languages).length, regional ? 8 : 7);
+    if (regional) assert.equal(meta.alternates.languages['tr-TR'], 'https://www.ardicdf.com.tr' + (pagePath('tr',page).slice(3)||'/'));
     for(const target of locales) assert.equal(meta.alternates.languages[target],siteOrigin+pagePath(target,page));
     assert.equal(meta.alternates.languages['x-default'],siteOrigin+pagePath('en',page));
     assert.ok(meta.title&&meta.description);
   }
-  assert.equal(urls.size,288);
+  assert.equal(urls.size,300);
   for(const m of manufacturingMethods) {
     assert.equal(pagePath('tr',{kind:'method',id:m.id}),'/tr'+methodPath(m,'tr'));
     assert.equal(pagePath('en',{kind:'method',id:m.id}),'/en'+methodPath(m,'en'));
@@ -156,7 +160,7 @@ test('sitemap URLs are final and indexable; utility pages retain readable noinde
   const robots=require('../app/robots.ts').default;
   process.env.VERCEL_ENV='production';
   const entries=sitemap();
-  assert.equal(entries.length,282);
+  assert.equal(entries.length,294);
   const urls=new Set(entries.map(entry=>entry.url));
   assert.equal(urls.size,entries.length);
   for(const entry of entries) {
@@ -168,7 +172,11 @@ test('sitemap URLs are final and indexable; utility pages retain readable noinde
     const response=middleware(new NextRequest(entry.url));
     assert.equal(response.status,200,pathname);
     assert.equal(response.headers.get('location'),null,pathname);
-    for(const alternate of Object.values(entry.alternates.languages))assert.ok(urls.has(alternate),alternate);
+    assert.deepEqual(entry.alternates.languages,pageMetadata(locale,page).alternates.languages);
+    for (const [key,alternate] of Object.entries(entry.alternates.languages)) {
+      if (key === 'tr-TR') assert.equal(new URL(alternate).origin, 'https://www.ardicdf.com.tr');
+      else assert.ok(urls.has(alternate),alternate);
+    }
   }
   assert.ok(!robots().rules.disallow.includes('/review.html'));
   const {default:config}=await import('../next.config.mjs');
@@ -389,7 +397,7 @@ test('fiberglass sculpture offering is crawlable in each locale and keeps old se
     const url=pagePath(locale,page);
     assert.deepEqual(parsePublicPath(url).page,page);
     assert.equal(pageMetadata(locale,page).description,visibilityCopy[locale].desc);
-    assert.ok(sitemap.some(item=>item.url===siteOrigin+url && item.lastModified==='2026-12-08'));
+    assert.ok(sitemap.some(item=>item.url===siteOrigin+url && item.lastModified==='2026-12-29'));
     const current=middleware(new NextRequest(siteOrigin+url));
     assert.equal(current.status,200);
     assert.equal(current.headers.get('x-middleware-next'),'1');
@@ -397,7 +405,7 @@ test('fiberglass sculpture offering is crawlable in each locale and keeps old se
     assert.ok(content.copy.length===3&&content.sc.length===2&&content.th.length===2&&content.rel.length>40);
   }
   for(const [from,to] of [
-    ['/services/scenic-fabrication','/en/industries/events-exhibitions'],
+    ['/services/scenic-fabrication','/en/services/scenic-fabrication'],
     ['/en/services/themed-environment-fabrication','/en/industries/museums-themed-attractions'],
     ['/services/fiberglass-sculpture','/en/services/fiberglass-sculpture']
   ]) {
@@ -432,6 +440,64 @@ test('European delivery guides link to genuine sectors with matching metadata an
       assert.equal(service.url, meta.alternates.canonical);
       assert.equal(trail.itemListElement[1].item, siteOrigin + '/' + locale + '/industries');
       assert.equal(trail.itemListElement[2].item, service.url);
+    }
+  }
+});
+
+test('commission routes, service schema, brief and inventory in all editions', () => {
+  const {serviceIds} = require('../lib/i18n/routes.ts');
+  const {languagePath} = require('../lib/i18n/navigation.ts');
+  const {serviceInfo, commissions, featuredCases} = require('../lib/i18n/commissions.ts');
+  const {printerFleet} = require('../lib/i18n/equipment.ts');
+  const {pageStructuredData} = require('../lib/i18n/structured-data.ts');
+  assert.equal(printerFleet.reduce((total, row) => total + row.count, 0), 15);
+  assert.deepEqual(printerFleet.map(x => x.count), [1,3,6,4,1]);
+  assert.equal(printerFleet.find(x => x.name === 'Anycubic').size, '40 × 40');
+  for (const locale of locales) {
+    const c = commissions(locale);
+    assert.equal(c.rockPhotos.length, 7);
+    assert.equal(new Set(c.options).size, 8);
+    assert.ok(c.options.every(s => s.length <= 120));
+    const titles = new Set();
+    for (const id of serviceIds) {
+      const page = {kind:'service', id};
+      const data = serviceInfo(locale, id);
+      const [service, trail] = pageStructuredData(locale,page)['@graph'];
+      assert.equal(data.sections.length,3);
+      assert.equal(service['@type'],'Service');
+      assert.ok(service.provider['@id'].endsWith('#organization'));
+      assert.equal(service.name,data.title);
+      assert.equal(trail.itemListElement.at(-1).item, siteOrigin+pagePath(locale,page));
+      assert.ok(fs.existsSync(path.join(root,'public',new URL(service.image).pathname)));
+      const params = new URLSearchParams({service:id, email:'private@example.org'});
+      assert.equal(languagePath('/en/contact',locale,params,'#brief'),'/'+locale+'/contact?service='+id+'#brief');
+      titles.add(data.title);
+    }
+    assert.equal(titles.size,3);
+    for (const id of featuredCases) {
+      const copy = localizedContent(locale).projects[id];
+      assert.ok(copy.facts.length >= 3 && copy.facts.every(row => row.label && row.value));
+    }
+  }
+  for (const slug of ['unlisted','scenic-fabrication/unknown','composite-fabrication/unknown','constructor']) {
+    assert.equal(middleware(new NextRequest(siteOrigin+'/en/services/'+slug)).status,404);
+  }
+});
+
+test('moved assets have a single, real target and service redirects keep the Turkish intent',async()=>{
+  const {portfolioRedirects, turkishServices}=await import('../lib/portfolio-redirects.mjs');
+  const {default:config}=await import('../next.config.mjs');
+  const redirects=await config.redirects();
+  for(const {source,destination} of portfolioRedirects){
+    assert.ok(fs.existsSync(path.join(root,'public',destination)),destination);
+    assert.ok(!fs.existsSync(path.join(root,'public',source)),source);
+    assert.equal(redirects.filter(row=>row.source===source&&row.permanent).length,1);
+  }
+  for(const [source,slug] of Object.entries(turkishServices)){
+    for(const from of [source,'/tr'+source]) {
+      const row=redirects.find(row=>row.source===from);
+      assert.equal(row.destination,'/tr'+slug);
+      assert.ok(resolvePage('tr',slug.slice(1).split('/')));
     }
   }
 });

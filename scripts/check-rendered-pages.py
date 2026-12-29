@@ -30,11 +30,19 @@ for route in manifest:
     if parsed.lang!=segments[0] or parsed.direction!=('rtl' if segments[0]=='ar' else 'ltr'):errors.append(f'Wrong language/direction: {public}')
     if parsed.h1!=1:errors.append(f'H1 count {parsed.h1}: {public}')
     if parsed.canonical != site+public and not (public == "/" and parsed.canonical == site):errors.append(f'Canonical {parsed.canonical}: {public}')
-    if set(parsed.alternates)!=set(locales+['x-default']):errors.append(f'Incomplete alternates: {public}')
+    expected_languages = set(locales+['x-default'])
+    if segments[-1] not in ('contact','project-selection'):
+        expected_languages.add('tr-TR')
+    if set(parsed.alternates)!=expected_languages:errors.append(f'Incomplete alternates: {public}')
 for route,p in pages.items():
     for locale,url in p.alternates.items():
+        if locale == 'tr-TR':
+            expected_tr = 'https://www.ardicdf.com.tr' + (urlparse(p.alternates['tr']).path[3:] or '/')
+            if url.rstrip('/') != expected_tr.rstrip('/'): errors.append(f'Wrong regional target: {url}')
+            continue
         target=urlparse(url).path or '/'
         if target not in pages:errors.append(f'Alternate target absent: {route} -> {url}')
+        elif pages[target].alternates!=p.alternates:errors.append(f'Asymmetric alternates: {route} -> {target}')
         elif locale!='x-default' and pages[target].lang!=locale:errors.append(f'Wrong alternate language: {url}')
     for url in p.links:
         parsed=urlparse(url)

@@ -1,7 +1,9 @@
+import { servicePhotos } from "./commissions";
+import type { ServiceId } from "./routes";
 import { pageMetadata } from "./seo";
 import { pagePath, type Page } from "./routes";
 import { dictionary } from "./dictionary";
-import { locales, siteOrigin, type Locale } from "./locales";
+import { domestic, locales, siteOrigin, type Locale } from "./locales";
 import { getIndustry } from "../industries";
 import { getProject } from "../projects";
 export function pageStructuredData(locale: Locale, page: Page) {
@@ -19,7 +21,8 @@ export function pageStructuredData(locale: Locale, page: Page) {
     "@id": url + "#content", url, name, description: meta.description,
     ...(!isService && { inLanguage: locale }),
     ...(page.kind === "project" && { image: siteOrigin + getProject(page.id!)!.image, creator: org }),
-    ...(isService && { provider: org, serviceType: name }),
+    ...(isService && { provider: org, serviceType: name, areaServed: ["Europe", "United Kingdom", "Türkiye"] }),
+    ...(page.kind === "service" && { image: siteOrigin + servicePhotos[page.id as ServiceId] }),
     ...(industry && { image: siteOrigin + industry.image })
   };
   const websiteId = siteOrigin + "/#website";
@@ -31,7 +34,7 @@ export function pageStructuredData(locale: Locale, page: Page) {
     name: "ARDIÇ Design & Fabrication",
     alternateName: "ARDIÇ",
     publisher: { "@id": siteOrigin + "/#organization" },
-    inLanguage: locales
+    inLanguage: domestic ? ["tr"] : locales
   };
   return {
     "@context": "https://schema.org",

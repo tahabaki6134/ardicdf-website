@@ -33,7 +33,7 @@ export function CollectionLinks({ locale, t }: Props) {
   const content = localizedContent(locale);
   return <nav aria-label={t.works_title} className="mt-8 grid gap-4 sm:grid-cols-2">
     {[collectionId, "astronaut-monkey-mascot"].map(id => <Link key={id} href={pagePath(locale, { kind: "project", id })} className="flex min-w-0 items-center gap-4 border border-ink/15 bg-white/40 p-3 hover:border-bronze">
-      <div className="relative h-20 w-24 shrink-0 bg-smoke/20"><Image src={getProject(id)!.image} alt="" fill sizes="96px" className={id === collectionId ? "object-cover" : "object-contain"} /></div>
+      <div className="relative h-20 w-24 shrink-0 bg-smoke/20"><Image src={getProject(id)!.image} alt={id === collectionId ? collections[locale].titles[26] : content.projects[id].gallery?.[0]?.alt || content.projects[id].title} fill sizes="96px" className={id === collectionId ? "object-cover" : "object-contain"} /></div>
       <span className="font-display text-xl">{content.projects[id].title} <span aria-hidden="true">↗</span></span>
     </Link>)}
   </nav>;

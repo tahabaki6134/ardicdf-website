@@ -11,7 +11,7 @@ const config: Config = {
       colors: {
         ink: "#111111",
         porcelain: "#F5F3EE",
-        bronze: "#8C6A43",
+        bronze: "#775535",
         smoke: "#D9D2C5"
       },
       fontFamily: {

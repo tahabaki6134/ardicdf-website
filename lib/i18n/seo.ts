@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { dictionary } from "./dictionary";
 import { localizedContent } from "./content";
 import { methodCopy } from "./methods";
-import { pagePath, languageAlternates, type Page } from "./routes";
-import { internationalOrigin, siteOrigin, type Locale } from "./locales";
-import { visibilityCopy } from "./visibility-services";
+import { pagePath, publicAlternates, type Page } from "./routes";
+import { siteOrigin, type Locale } from "./locales";
+import { serviceInfo, servicePhotos, commissions, rock } from "./commissions";
+import type { ServiceId } from "./routes";
 import { countryPages } from "./country-pages";
 import { europeanGuide } from "./europe";
 import { getIndustry } from "../industries";
@@ -28,7 +29,11 @@ export function pageMetadata(locale: Locale, page: Page): Metadata {
   if (page.kind === "works") title = t.seo_works_title;
   if (page.kind === "workshop") title = t.seo_workshop_title;
   if (page.kind === "method") { const copy = methodCopy(locale, page.id!); title = copy.title; description = copy.summary; }
-  if (page.kind === "service") { const copy = visibilityCopy[locale]; title = copy.name; description = copy.desc; }
+  if (page.kind === "service") { const copy = serviceInfo(locale, page.id as ServiceId); title = copy.title; description = copy.description; }
+  if (page.kind === "method" && page.id === "printing") {
+    title = commissions(locale).printing.title;
+    description = commissions(locale).printing.description;
+  }
   if (page.kind === "project") { const copy = content.projects[page.id!]; title = copy.title; description = copy.description; }
   if (page.kind === "archive") { title = content.archives[page.id!].title; description = title + ". " + t.archive_intro; }
   if (page.kind === "industry") { const copy = content.industries[page.id!]; title = copy.title; description = copy.description; }
@@ -41,14 +46,10 @@ export function pageMetadata(locale: Locale, page: Page): Metadata {
     title = "GRP Manufacturing & Custom Fiberglass Fabrication in Turkey";
     description = "Custom GRP shells, moulds and sculptural panels made in Istanbul. Compare tooling, finishes and repeat quantities, then send a drawing for a fabrication quote.";
   }
-  if (page.kind === "industry" && page.id === "hospitality-architectural-decor" && locale === "en") {
-    title = "Architectural Decor for Hotels, Restaurants & Facades";
-    description = "From a carved entrance arch to repeat relief panels, see how our Istanbul workshop sets out, samples and packs custom architectural elements for installation.";
-  }
   const url = siteOrigin + pagePath(locale, page);
-  const projectImage = page.kind === "home" ? getProject("sculptural-reception-interior") : page.kind === "project" ? getProject(page.id!) : undefined;
-  const cover = projectImage?.image ?? (page.kind === "industry" ? getIndustry(page.id!)?.image : undefined);
-  const image = cover ? { url: siteOrigin + cover, alt: projectImage ? content.projects[projectImage.id].title : title } : { url: `${siteOrigin}/og-image.png`, width: 1200, height: 630, alt: "ARDIÇ Design & Fabrication" };
-  const languages = Object.fromEntries(Object.entries(languageAlternates(page)).map(([key, path]) => [key, (key === "tr" ? siteOrigin : internationalOrigin) + path]));
+  const projectImage = page.kind === "home" ? getProject(rock) : page.kind === "project" ? getProject(page.id!) : undefined;
+  const cover = page.kind === "service" ? servicePhotos[page.id as ServiceId] : projectImage?.image ?? (page.kind === "industry" ? getIndustry(page.id!)?.image : undefined);
+  const image = cover ? { url: siteOrigin + cover, alt: page.kind === "service" ? serviceInfo(locale, page.id as ServiceId).alt : projectImage ? content.projects[projectImage.id].title : title } : { url: `${siteOrigin}/og-image.png`, width: 1200, height: 630, alt: "ARDIÇ Design & Fabrication" };
+  const languages = publicAlternates(page);
   return { title: `${title} | ARDIÇ`, description, alternates: { canonical: url, languages }, robots: process.env.VERCEL_ENV === "preview" || page.kind === "selection" ? { index: false, follow: page.kind === "selection" } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }, openGraph: { type: "website", title: `${title} | ARDIÇ`, description, url, locale: graphLocales[locale], siteName: "ARDIÇ Design & Fabrication", images: [image] }, twitter: { card: "summary_large_image", title: `${title} | ARDIÇ`, description, images: [image.url] } };
 }

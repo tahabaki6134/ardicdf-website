@@ -6,7 +6,7 @@ import { initialEnquiry, fieldLimits, type EnquiryField } from "@/lib/enquiry";
 import { validateLocalized } from "@/lib/i18n/validation";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-import { pagePath } from "@/lib/i18n/routes";
+import { pagePath, validService } from "@/lib/i18n/routes";
 import { methodFromQuery } from "@/lib/i18n/navigation";
 import { attachmentAccept, MAX_ATTACHMENTS, MAX_ATTACHMENT_BYTES } from "@/lib/attachment-options";
 import { useProjectSelection } from "../project-selection-provider";
@@ -18,7 +18,7 @@ import { EnquiryRequestError, sendEnquiry } from "@/lib/enquiry-request";
 
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-export function MultilingualEnquiry({ locale, t, methods, countries, projectNames, sectorNames }: { locale: Locale; t: Dictionary; methods: Record<string, string>; countries: { code: string; name: string }[]; projectNames: Record<string, string>; sectorNames: Record<string, string> }) {
+export function MultilingualEnquiry({ locale, t, methods, options, briefType, scopeLabel, countries, projectNames, sectorNames, preview }: { preview?: string; options: string[]; briefType: string; scopeLabel: string; locale: Locale; t: Dictionary; methods: Record<string, string>; countries: { code: string; name: string }[]; projectNames: Record<string, string>; sectorNames: Record<string, string> }) {
   const [form, setForm] = useState({ ...initialEnquiry, projectType: t.unsure });
   const [errors, setErrors] = useState<Partial<Record<EnquiryField, string>>>({});
   const [error, setError] = useState("");
@@ -38,7 +38,11 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     const primaryId = methodFromQuery(params.get("method")), alternativeId = methodFromQuery(params.get("alternative"));
     const primary = primaryId ? methods[primaryId] : undefined, alternative = alternativeId ? methods[alternativeId] : undefined;
     const industry = params.get("industry") || "";
-    setForm(current => ({ ...current, projectType: primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
+    const service = params.get("service");
+    const project = validService(service)
+      ? options[service === "giant-props" ? 0 : service === "scenic-fabrication" ? 1 : 2]
+      : industry === "events-exhibitions" ? options[3] : industry === "museums-themed-attractions" ? options[4] : undefined;
+    setForm(current => ({ ...current, projectType: project || primary || t.unsure, materialPreference: [primary, alternative].filter(Boolean).join(" / "), industry: getIndustry(industry) ? industry : "" }));
     setHasComparison(Boolean(primary || alternative));
     const shared = parseSelectedProjects(params.get("selected"));
     const requested = getProject(params.get("project") || "")?.id || "";
@@ -46,7 +50,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     if (shared.length || requested) {
       setSelected(existing => [...(shared.length ? shared : existing), requested]);
     }
-  }, [locale, methods, t.unsure, setSelected, ready]);
+  }, [locale, methods, options, t.unsure, setSelected, ready]);
   useEffect(() => {
     if (!siteKey || !scriptReady || !widget.current || !window.turnstile || sent) return;
     try {
@@ -84,16 +88,20 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy.current) return; setError("");
-    const validation = validateLocalized(form, t); setErrors(validation);
-    if (Object.keys(validation).length) { trackConversion("project_enquiry_error", { language: locale, stage: "validation" }); setError(t.error_details); const first = Object.keys(validation)[0]; if (details.current?.querySelector(`#enquiry-${first}`)) details.current.open = true; document.getElementById(`enquiry-${first}`)?.focus(); return; }
-    if (fileError) return;
+    // Keep a user's unsent files locally when toggling NDA. Never submit them with an NDA request.
+    const brief = form.confidentiality ? { ...form, referenceLink: "" } : form;
+    const attachments = form.confidentiality ? [] : files;
+    const validation = validateLocalized(brief, t); setErrors(validation);
+    if (Object.keys(validation).length) { trackConversion("project_enquiry_error", { language: locale, stage: "validation" }); setError(t.error_details); const first = Array.from(event.currentTarget.querySelectorAll("[name]")).map(el => el.getAttribute("name")!).find(name => name in validation) || Object.keys(validation)[0]; if (details.current?.querySelector(`#enquiry-${first}`)) details.current.open = true; document.getElementById(`enquiry-${first}`)?.focus(); return; }
+    if (!form.confidentiality && fileError) return;
+    if (preview) { setError(preview); return; }
     if (!siteKey || !token) { trackConversion("project_enquiry_error", { language: locale, stage: "verification" }); setVerificationError(siteKey ? t.verification_required : t.error_unavailable); widget.current?.focus(); return; }
     busy.current = true; setSending(true);
     try {
-      const result = await sendEnquiry({ ...form, language: locale, selectedProjects: selected, turnstileToken: token }, locale, 60_000, files);
-      setFileNames(files.map(file => file.name));
+      const result = await sendEnquiry({ ...brief, language: locale, selectedProjects: selected, turnstileToken: token }, locale, 60_000, attachments);
+      setFileNames(attachments.map(file => file.name));
       setSubmittedAt(new Date().toISOString());
-      setConfirmationSent(result.confirmationSent === true); setSent(true); setFiles([]); trackConversion("project_enquiry_success", { language: locale });
+      setForm(brief); setConfirmationSent(result.confirmationSent === true); setSent(true); setFiles([]); trackConversion("project_enquiry_success", { language: locale });
     } catch (cause) {
       if (cause instanceof EnquiryRequestError && cause.fields) setErrors(cause.fields);
       setError(cause instanceof EnquiryRequestError ? cause.reason !== "response" ? t.error_timeout : cause.message || t.error_send : t.error_send);
@@ -137,7 +145,7 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
     <a className="mt-4 inline-block break-all underline" href={`mailto:${contactEmail}`}>{contactEmail}</a>
   </section>;
   return <form id="brief" onSubmit={submit} noValidate className="min-w-0 border border-ink/15 bg-white p-5 md:p-8">
-    {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} onError={() => setVerificationError(t.error_verification)} />}
+    {!preview && siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} onError={() => setVerificationError(t.error_verification)} />}
     <h2 className="font-display text-2xl md:text-3xl">{t.form_title}</h2><p className="mt-3 text-sm leading-7 text-ink/65">{t.form_intro}</p>
     <fieldset disabled={sending} className="mt-6 min-w-0 space-y-5"><legend className="sr-only">{t.form_title}</legend>
       <div className="hidden" aria-hidden="true"><label htmlFor="company-website">Website</label><input id="company-website" name="companyWebsite" tabIndex={-1} autoComplete="off" value={form.companyWebsite} onChange={e => update("companyWebsite", e.target.value)} /></div>
@@ -151,7 +159,14 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
         {field("phone", { type: "tel", optional: true })}
         <div className="min-w-0"><label htmlFor="enquiry-country" className="text-sm font-semibold">{t.country} *</label><select id="enquiry-country" name="country" required value={form.country} onChange={e => update("country", e.target.value)} className="field mt-2" aria-invalid={!!errors.country} aria-describedby={errors.country ? "country-error" : undefined}><option value="">{t.country_choose}</option>{countries.map(c => <option value={c.code} key={c.code}>{c.name}</option>)}</select>{errors.country && <p className="mt-2 text-sm text-red-800" id="country-error">{errors.country}</p>}</div>
       </div>
-      <label className="block text-sm font-semibold">{t.projectType}<select className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option>{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}<option>{t.other}</option></select></label>
+      <label className="block text-sm font-semibold">{briefType}<select name="projectType" id="enquiry-projectType" className="field mt-2" value={form.projectType} onChange={e => update("projectType", e.target.value)}><option>{t.unsure}</option><optgroup label={t.nav_industries}>{options.map(option => <option key={option}>{option}</option>)}</optgroup><optgroup label={t.projectType}>{Object.entries(methods).map(([id, name]) => <option key={id}>{name}</option>)}</optgroup><option>{t.other}</option></select></label>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {field("company", { optional: true })}
+        {field("quantity", { optional: true })}
+        {field("approximateDimensions", { placeholder: t.dimensions_hint, optional: true })}
+        {field("targetDeliveryDate", { type: "date", optional: true })}
+      </div>
+      {field("projectLocation", { optional: true })}
       {hasComparison && field("materialPreference")}
       {selected.length > 0 && <div><p className="text-sm font-semibold">{t.nav_selection}</p><ul className="mt-2 space-y-2">{selected.map(id => <li key={id} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><span>{projectNames[id]}</span><button type="button" onClick={() => toggleReference(id)} className="min-h-11 shrink-0 px-2 underline">{t.remove}</button></li>)}</ul></div>}
       {requestedProject && !selected.includes(requestedProject) && (
@@ -162,23 +177,22 @@ export function MultilingualEnquiry({ locale, t, methods, countries, projectName
           <button type="button" className="mt-2 min-h-11 underline disabled:opacity-50" disabled={selected.length >= MAX_SELECTED_PROJECTS} onClick={() => toggleReference(requestedProject)}>{t.select_project}</button>
         </div>
       )}
-      <div><label className="button-secondary cursor-pointer" htmlFor="enquiry-files">{t.files}</label><input id="enquiry-files" type="file" multiple accept={attachmentAccept} aria-label={t.files} aria-describedby={fileError ? "file-help file-error" : "file-help"} className="sr-only" onChange={e => { const next = [...files, ...Array.from(e.target.files || [])]; e.target.value = ""; if (next.length > MAX_ATTACHMENTS || next.reduce((sum, file) => sum + file.size, 0) > MAX_ATTACHMENT_BYTES || next.some(file => !file.size || !/\.(pdf|jpe?g|png|webp)$/i.test(file.name) || file.name.length > 180)) { setFileError(t.error_files); return; } setFiles(next); setFileError(""); }} /><p id="file-help" className="mt-2 text-xs leading-6 text-ink/65">{t.files_help}</p>{files.length > 0 && <p role="status" className="mt-3 text-xs text-ink/70">{t.files_usage.replace("{count}", String(files.length)).replace("{size}", new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(files.reduce((sum, file) => sum + file.size, 0) / 1_000_000))}</p>}{files.length > 0 && <ul className="mt-3 space-y-2">{files.map((file, index) => <li key={`${file.name}-${index}`} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><bdi className="break-all">{file.name}</bdi><button type="button" className="min-h-11 shrink-0 px-2 underline" aria-label={`${t.remove} ${file.name}`} onClick={() => { setFiles(current => current.filter((_, i) => i !== index)); setFileError(""); }}>{t.remove}</button></li>)}</ul>}{fileError && <p id="file-error" role="alert" className="mt-2 text-sm text-red-800">{fileError} <button type="button" className="underline" onClick={() => setFileError("")}>{t.continue_files}</button></p>}</div>
-      <details ref={details} className="border-y border-ink/15 py-4"><summary className="cursor-pointer py-2 text-sm font-semibold">{t.optional_details} ({t.optional})</summary><div className="mt-5 space-y-5">
-      <div className="grid items-end gap-5 sm:grid-cols-2">
-        {field("projectLocation", { optional: true })}
-        {field("targetDeliveryDate", { type: "date", optional: true })}
+      <div className="border-t border-ink/15 pt-5"><label className="block text-sm font-semibold">{t.confidentiality}<select className="field mt-2" name="confidentiality" value={form.confidentiality} onChange={e => update("confidentiality", e.target.value)}><option value="">{t.nda_standard}</option><option>{t.nda_required}</option></select></label><p className="text-xs leading-6 text-ink/65">{t.nda_note}</p></div>
+      <div hidden={!!form.confidentiality}>
+      {field("referenceLink", { type: "url", placeholder: "https://…", optional: true })}
       </div>
-      {field("referenceLink", { type: "url", placeholder: "https://…" })}
-      <div className="grid gap-5 sm:grid-cols-2">{field("company")}{field("quantity")}</div>{field("approximateDimensions", { placeholder: t.dimensions_hint })}{field("intendedUse", { placeholder: t.intended_use_hint })}{field("budgetRange", { placeholder: t.budget_hint })}{!hasComparison && field("materialPreference")}{field("targetFinish")}<label className="block text-sm font-semibold">{t.installationSupport}<select className="field mt-2" value={form.installationSupport} onChange={e => update("installationSupport", e.target.value)}><option value="">{t.scope_discuss}</option>{[t.scope_all, t.scope_make, t.scope_ship].map(value => <option key={value}>{value}</option>)}</select></label><label className="block text-sm font-semibold">{t.confidentiality}<select className="field mt-2" value={form.confidentiality} onChange={e => update("confidentiality", e.target.value)}><option value="">{t.nda_standard}</option><option>{t.nda_required}</option></select></label><p className="text-xs leading-6 text-ink/65">{t.nda_note}</p></div></details>
-      <div ref={widget} tabIndex={-1} aria-label={t.verification_required} className="min-h-[140px] max-w-full" dir="ltr" />
-      {!siteKey && <p role="status" className="text-sm leading-7 text-red-800">{t.error_unavailable}</p>}
+      <div hidden={!!form.confidentiality} className="focus-within:outline focus-within:outline-2 focus-within:outline-bronze"><label className="button-secondary cursor-pointer" htmlFor="enquiry-files">{t.files}</label><input id="enquiry-files" type="file" multiple accept={attachmentAccept} aria-label={t.files} aria-describedby={fileError ? "file-help file-error" : "file-help"} className="sr-only" onChange={e => { const next = [...files, ...Array.from(e.target.files || [])]; e.target.value = ""; if (next.length > MAX_ATTACHMENTS || next.reduce((sum, file) => sum + file.size, 0) > MAX_ATTACHMENT_BYTES || next.some(file => !file.size || !/\.(pdf|jpe?g|png|webp)$/i.test(file.name) || file.name.length > 180)) { setFileError(t.error_files); return; } setFiles(next); setFileError(""); }} /><p id="file-help" className="mt-2 text-xs leading-6 text-ink/65">{t.files_help}</p>{files.length > 0 && <p role="status" className="mt-3 text-xs text-ink/70">{t.files_usage.replace("{count}", String(files.length)).replace("{size}", new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(files.reduce((sum, file) => sum + file.size, 0) / 1_000_000))}</p>}{files.length > 0 && <ul className="mt-3 space-y-2">{files.map((file, index) => <li key={`${file.name}-${index}`} className="flex min-w-0 items-center justify-between gap-3 bg-porcelain p-3 text-sm"><bdi className="break-all">{file.name}</bdi><button type="button" className="min-h-11 shrink-0 px-2 underline" aria-label={`${t.remove} ${file.name}`} onClick={() => { setFiles(current => current.filter((_, i) => i !== index)); setFileError(""); }}>{t.remove}</button></li>)}</ul>}{fileError && <p id="file-error" role="alert" className="mt-2 text-sm text-red-800">{fileError} <button type="button" className="underline" onClick={() => setFileError("")}>{t.continue_files}</button></p>}</div>
+      <details ref={details} className="border-y border-ink/15 py-4"><summary className="cursor-pointer py-2 text-sm font-semibold">{scopeLabel} ({t.optional})</summary><div className="mt-5 space-y-5">
+      {field("intendedUse", { placeholder: t.intended_use_hint })}{field("budgetRange", { placeholder: t.budget_hint })}{!hasComparison && field("materialPreference")}{field("targetFinish")}<label className="block text-sm font-semibold">{t.installationSupport}<select className="field mt-2" value={form.installationSupport} onChange={e => update("installationSupport", e.target.value)}><option value="">{t.scope_discuss}</option>{[t.scope_all, t.scope_make, t.scope_ship].map(value => <option key={value}>{value}</option>)}</select></label></div></details>
+      {preview ? <p role="status" className="bg-porcelain p-4 text-sm leading-6">{preview}</p> : <div ref={widget} role="group" tabIndex={-1} aria-label={t.verification_required} className="min-h-[140px] max-w-full" dir="ltr" />}
+      {!preview && !siteKey && <p role="status" className="text-sm leading-7 text-red-800">{t.error_unavailable}</p>}
       {verificationError && <p role="alert" className="text-sm leading-7 text-red-800">{verificationError} <button type="button" className="min-h-11 px-2 underline" onClick={() => { if (widgetId.current) window.turnstile?.reset(widgetId.current); setToken(""); }}>{t.retry}</button></p>}
       <p className="text-xs leading-6 text-ink/65">{t.privacy_short} <Link className="underline" href={pagePath(locale, { kind: "privacy" })}>{t.nav_privacy}</Link></p>
       {error && <p role="alert" className="border-s-2 border-red-700 ps-3 text-sm leading-7 text-red-800">{error}</p>}
-      <button type="submit" disabled={sending || !siteKey || !ready} className="button-primary w-full sm:w-auto">{sending ? t.sending : t.submit}</button>
+      <button type="submit" disabled={sending || (!preview && !siteKey) || !ready} className="button-primary w-full sm:w-auto">{sending ? t.sending : t.submit}</button>
     </fieldset>
     <div className="mt-5 border-t border-ink/15 pt-4 text-sm leading-7">
-      {(error || verificationError || !siteKey) && <p className="mb-3">{t.enquiry_fallback}</p>}
+      {!preview && (error || verificationError || !siteKey) && <p className="mb-3">{t.enquiry_fallback}</p>}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <a dir="ltr" href={`mailto:${contactEmail}`} className="min-h-11 break-all py-2 underline">{contactEmail}</a>
         <a className="min-h-11 py-2 underline" href={`https://wa.me/905436268969?text=${encodeURIComponent(t.whatsapp_message)}`}>WhatsApp ↗</a>

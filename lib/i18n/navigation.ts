@@ -1,7 +1,7 @@
 import { getIndustry } from "../industries";
 import { getProject, parseSelectedProjects } from "../projects";
 import { domestic, internationalOrigin, type Locale } from "./locales";
-import { pageLocales, pagePath, parsePublicPath, routeMethodIds } from "./routes";
+import { pageLocales, pagePath, parsePublicPath, routeMethodIds, validService } from "./routes";
 
 export function methodFromQuery(value: string | null) {
   return value && routeMethodIds.includes(value) ? value : undefined;
@@ -35,6 +35,8 @@ export function languagePath(pathname: string, locale: Locale, params = new URLS
     const value = methodFromQuery(params.get(key));
     if (value) query.set(key, value);
   }
+  const service = params.get("service");
+  if (validService(service)) query.set("service", service);
   const selected = parseSelectedProjects(params.get("selected"));
   if (selected.length) query.set("selected", selected.join(","));
   const project = params.get("project");

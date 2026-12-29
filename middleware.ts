@@ -7,7 +7,6 @@ const legacyServices: Record<string, string> = {
   "cnc-foam-polyurethane-machining": "manufacturing/cnc",
   "composite-fabrication": "manufacturing/fiberglass-grp",
   "large-format-3d-printing": "manufacturing/3d-printing",
-  "scenic-fabrication": "industries/events-exhibitions",
   "themed-environment-fabrication": "industries/museums-themed-attractions"
 };
 
@@ -31,12 +30,12 @@ export function middleware(request: NextRequest) {
   if (prefixed) {
     const locale = parts.shift() as Locale;
 
-    if (["live", "references"].includes(parts[0])) {
+    if (parts.length === 1 && ["live", "references"].includes(parts[0])) {
       url.pathname = prefix(locale) + (parts[0] === "live" ? "/fabrication" : "/works");
       return NextResponse.redirect(url, 308);
     }
 
-    if (parts[0] === "services" && legacyServices[parts[1]]) {
+    if (parts.length === 2 && parts[0] === "services" && Object.hasOwn(legacyServices, parts[1])) {
       let target = legacyServices[parts[1]];
       if (locale === "tr") {
         target = target
@@ -60,12 +59,12 @@ export function middleware(request: NextRequest) {
 
   // Old unprefixed English URLs are canonicalized to /en/... instead of
   // silently rendering Turkish content on the international domain.
-  if (["live", "references"].includes(parts[0])) {
+  if (parts.length === 1 && ["live", "references"].includes(parts[0])) {
     url.pathname = parts[0] === "live" ? "/en/fabrication" : "/en/works";
     return NextResponse.redirect(url, 308);
   }
 
-  if (parts[0] === "services" && legacyServices[parts[1]]) {
+  if (parts.length === 2 && parts[0] === "services" && Object.hasOwn(legacyServices, parts[1])) {
     url.pathname = "/en/" + legacyServices[parts[1]];
     return NextResponse.redirect(url, 308);
   }

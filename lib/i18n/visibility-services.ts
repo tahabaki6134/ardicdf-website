@@ -2,15 +2,15 @@ import type { Locale } from "./locales";
 type VisibilityCopy = {name:string;desc:string;s:string;t:string;r:string;copy:string[];sc:string[];th:string[];rel:string};
 export const visibilityCopy: Record<Locale, VisibilityCopy> = {
   "en": {
-    "name": "Custom Fiberglass Sculpture Fabrication",
-    "desc": "Custom fiberglass (GRP) sculptures and sculptural shells for commercial interiors, exhibitions and branded spaces, fabricated in Istanbul for project delivery.",
+    "name": "Fiberglass sculpture manufacturer for Europe",
+    "desc": "Custom fiberglass sculptures and GRP shells made in Istanbul for European and UK projects. Compare one-off pieces, mould costs, repeated casts and finishes.",
     "s": "Scenic Fabrication & Giant Props",
     "t": "Themed Environment Fabrication",
     "r": "Custom Architectural Relief & Wall Panels",
     "copy": [
-      "Fiberglass is a composite shell, not a finish. For a one-off piece or small series, the production route may combine a CNC or printed master, a mold where needed, a GRP lay-up and a specified paint or texture.",
-      "Before pricing, confirm dimensions, quantity, finish, viewing distance, installation location and whether the figure is freestanding, suspended or wall-mounted. Large forms can be reviewed for transport splits and concealed joints; exterior exposure and structural requirements must be checked for each project.",
-      "Review the workshop’s actual molds and composite process photos below. A quote can separate the master and mold, finished pieces, packing and any installation scope."
+      "Send the dimensions, quantity and a sketch showing the base or suspension points. For large figures we mark the transport splits and check which joints will be visible at eye level.",
+      "A CNC-machined or printed master defines the shape. For a series, we can take a mould and laminate glass fibre with resin to form shells. Choose a paint or texture sample for the viewing distance and exposure.",
+      "Tell us how the sculpture will be handled and installed. We can quote the master, mould, finished shells and packing separately. Site-specific fixings and exterior exposure need review before production."
     ],
     "sc": [
       "Oversized brand objects, stage scenery and display props can combine sculpted or CNC-cut foam, 3D printing, composite shells and painted finishes. Choose the construction around viewing distance, handling, access and reuse rather than size alone.",

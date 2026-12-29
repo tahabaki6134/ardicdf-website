@@ -1,0 +1,812 @@
+{
+  "en": {
+    "props": {
+      "title": "Giant props manufacturer for Europe & the UK",
+      "description": "We build oversized product replicas, mascots and sculptures in Istanbul for brand launches, shop windows and events across Europe and the UK.",
+      "alt": "Oversized cosmetic bottles with shaped caps, coloured bodies and brand graphics",
+      "sections": [
+        "Send a pack shot or product sample and the display height. On a giant bottle, the cap profile and the position of the label can matter as much as the outline. Mark the faces visitors will see up close.",
+        "For a one-off launch, we can combine a shaped foam body with printed details. For repeated or frequently handled pieces, we can price a mould and GRP shells separately. We agree a colour reference, surface texture and seam positions before production.",
+        "Tell us the narrowest door, how the prop will stand and whether it travels again. We can quote the finished object, a reusable packing solution and on-site assembly as separate items."
+      ]
+    },
+    "scenic": {
+      "title": "Scenic fabrication for European stages",
+      "description": "Concert scenery, touring sets and artificial rockwork made in Istanbul. We plan the build around your stage drawings, sightlines and load-in window.",
+      "alt": "A continuous rock landscape around a concert stage during a performance",
+      "sections": [
+        "A set can look continuous from the audience and still travel in sections. Send the stage plan, audience and camera positions, plus any areas performers will touch. We use these to locate joints and decide where texture needs the most detail.",
+        "For the arena rock project, shaped EPS sections carried the stone texture across the stage. On a new set, a finish sample under the proposed light helps the designer judge shadow, colour and depth before the larger build.",
+        "For a touring set, include the smallest loading door and the time between shows. We can plan assembly order, numbered parts and protective packing. Agree venue requirements and who approves fixings with the technical team."
+      ]
+    },
+    "glassAlt": "Unpainted hand sculpture and a red display bottle on the workshop floor",
+    "steps": [
+      "Drawings & scale",
+      "Material & finish",
+      "Packing & assembly"
+    ],
+    "deliveryTitle": "Delivery from Istanbul",
+    "delivery": "For European and UK destinations, give the postcode, delivery date and unloading arrangements. Ask us to separate fabrication, packing, freight and installation. Agree who handles import clearance before dispatch.",
+    "quality": "For a new commission, agree a finish sample and the dimensions to check. Request a trial fit of adjoining parts and photographs before packing. For confidential designs, send an outline first and request an NDA before sharing files.",
+    "inventory": "3D printers in our workshop",
+    "bed": "Bed size",
+    "count": "Machines",
+    "machining": "CNC machining & foam cutting",
+    "lathe": "CNC lathe",
+    "router": "CNC router",
+    "triple": "Three-head router",
+    "finish": "From cut parts to finished pieces",
+    "finishText": "We cut foam profiles with hot wire and machine reliefs and masters on CNC routers. Order raw parts for your team to finish, or include mould making, composite lay-up, surface preparation, painting and assembly. We check tool access and section sizes from your drawing.",
+    "concert": {
+      "intro": "The rock landscape around the stage had to travel in sections and look continuous from the audience.",
+      "detail": "In the workshop, the carved strata end at the edge of each EPS section. At the venue, those edges meet. The side view shows how changes in depth cast shadows across the finished rock.",
+      "facts": [
+        [
+          "Material",
+          "Shaped EPS foam"
+        ],
+        [
+          "Workshop",
+          "Rock texture and surface finishing"
+        ],
+        [
+          "On site",
+          "Transportable sections assembled around the stage"
+        ]
+      ],
+      "review": "The transport joints and the visible rock pattern had to be considered together. A split that works for the vehicle also has to read as part of the landscape from the seats."
+    },
+    "relief": {
+      "intro": "A sculpted profile projects from a plaster wall. The waves behind it continue the curve of the element in the foreground.",
+      "detail": "Look first at the cheek in close-up, then at the wall from across the room. The spotlights pick up the shallow ridges while a deeper shadow separates the face from the background. The two views show how relief depth and lighting work together.",
+      "facts": [
+        [
+          "Material",
+          "Plaster"
+        ],
+        [
+          "Form",
+          "Raised profile and wave relief"
+        ],
+        [
+          "Setting",
+          "Interior wall with directional lighting"
+        ]
+      ],
+      "review": "For a similar wall, mark the main viewing position and the light fittings on the elevation. A small test panel can show how the ridges will read before the full wall is made."
+    },
+    "event": {
+      "intro": "For FARMASI Boss Trip, the same nautical theme tied together the table settings, personalised keepsakes and presentation boxes.",
+      "detail": "Each miniature sailboat carries a different guest name alongside the event graphics. Open the presentation box and the black straps, stitching and rope frame the white decorative ring.",
+      "facts": [
+        [
+          "Personalisation",
+          "Named sailboat table pieces"
+        ],
+        [
+          "Details",
+          "Decorative rings with straps and rope"
+        ],
+        [
+          "Packaging",
+          "Branded presentation box"
+        ]
+      ],
+      "review": "For a repeat order, supply a checked name list alongside the artwork. A first piece in its box allows the organiser to review spelling, placement and the fit of the insert together."
+    },
+    "rockPhotos": [
+      "Rock panels with exposed foam edges in the workshop",
+      "Carved layers and rock texture during finishing",
+      "Joined sections under arena lighting",
+      "Side view showing the depth of the rock forms",
+      "View across the stage and audience",
+      "Sculpted rock edges during the performance",
+      "Close view of the finished surface in stage light"
+    ],
+    "projectAlts": [
+      "Sculpted burger with individually textured layers in the workshop",
+      "White elephant head with relief patterns and curved tusks"
+    ],
+    "briefType": "Project or production method",
+    "scopeLabel": "Finish, site access and budget",
+    "options": [
+      "Giant props & product replicas",
+      "Scenic fabrication",
+      "Fiberglass sculpture",
+      "Exhibition fabrication",
+      "Themed environments",
+      "Architectural relief",
+      "Mascots & characters",
+      "Custom furniture"
+    ],
+    "events": {
+      "title": "Exhibition fabrication for Europe & the UK",
+      "description": "Exhibit pieces, branded displays and modular stand elements made in Istanbul for agencies and stand builders. Plan packing, delivery and installation for the show."
+    },
+    "themed": {
+      "title": "Themed environment fabrication for Europe",
+      "description": "Artificial rockwork, figures and immersive scenery for museums, attractions and visitor centres. Explore workshop examples and plan a project with our Istanbul team."
+    },
+    "printing": {
+      "title": "Large-format 3D printing for Europe",
+      "description": "Our Istanbul workshop runs 15 printers, including a 100 × 100 × 100 cm machine. Request a quote for segmented prints, prototypes or painted display pieces."
+    },
+    "preview": "Preview only. You can check your brief here. No enquiry or file will be sent."
+  },
+  "tr": {
+    "props": {
+      "title": "Dev maket ve ürün replikası üretimi",
+      "description": "İstanbul atölyemizde Türkiye, Avrupa ve Birleşik Krallık’taki lansman, vitrin ve etkinlikler için büyük ürün replikaları, maskotlar ve heykeller üretiyoruz.",
+      "alt": "Marka grafikleri ve özel biçimli kapaklarıyla büyük kozmetik şişeleri",
+      "sections": [
+        "Ürünün fotoğrafını veya numunesini ve hedef yüksekliği paylaşın. Örneğin bir şişe büyütüldüğünde kapak profili ve etiketin konumu da siluet kadar önem kazanır. Ziyaretçinin yakından göreceği yüzleri işaretleyin.",
+        "Tek etkinlik için şekillendirilmiş köpük gövdeyle 3D baskı detayları bir arada kullanabiliriz. Tekrarlanan siparişlerde kalıp ve polyester kabukları ayrı fiyatlandırabiliriz. Renk, doku ve ek yerlerini imalattan önce netleştiririz.",
+        "En dar kapıyı, maketin nasıl duracağını ve tekrar taşınıp taşınmayacağını belirtin. Bitmiş ürünü, yeniden kullanılabilir ambalajı ve yerinde montajı ayrı kalemler halinde sunabiliriz."
+      ]
+    },
+    "scenic": {
+      "title": "Konser ve turne için sahne dekoru üretimi",
+      "description": "Yapay kaya, konser dekoru ve turne setlerini İstanbul’da üretiyoruz. Sahne planı, görüş açıları ve kurulum süresi parça ayrımını belirliyor.",
+      "alt": "Konser sırasında sahnenin çevresinde kesintisiz uzanan yapay kaya dekoru",
+      "sections": [
+        "Seyircinin tek parça gördüğü dekor, sahaya modüller halinde gelebilir. Sahne planında seyirci ve kamera konumlarını, sanatçıların temas edeceği yüzeyleri işaretleyin. Ek yerlerini ve doku yoğunluğunu bu bilgilere göre planlayalım.",
+        "Konser projemizde taş dokusu, biçimlendirilmiş EPS parçalar boyunca devam ediyor. Yeni bir işte numuneyi sahne ışığına yakın koşullarda inceleyerek gölge, renk ve derinliği karşılaştırabiliriz.",
+        "Turnelerde yükleme kapısının ölçüsünü ve iki gösteri arasındaki süreyi paylaşın. Parça numaralarını, koruyucu ambalajı ve montaj sırasını birlikte planlayabiliriz. Bağlantıların onayını ve salon koşullarını teknik ekiple netleştirelim."
+      ]
+    },
+    "glassAlt": "Atölyede boya öncesi el heykeli ile kırmızı teşhir şişesi",
+    "steps": [
+      "Çizim ve ölçek",
+      "Malzeme ve yüzey",
+      "Paketleme ve montaj"
+    ],
+    "deliveryTitle": "İstanbul’dan proje teslimi",
+    "delivery": "Teslimat için il, ülke, posta kodu, tarih ve boşaltma koşullarını belirtin. İmalat, ambalaj, nakliye ve montajı ayrı fiyatlandırabiliriz. İhracatta gümrük işlemlerinin sorumluluğunu sevkiyattan önce netleştirelim.",
+    "quality": "Numunede yüzeyi ve kontrol edilecek ölçüleri belirleyelim. Paketleme öncesinde deneme montajı ve fotoğraf isteyebilirsiniz. Gizli projelerde önce genel kapsamı iletin, dosya paylaşımından önce gizlilik sözleşmesi talep edin.",
+    "inventory": "Atölyemizdeki 3D yazıcılar",
+    "bed": "Tabla ölçüsü",
+    "count": "Adet",
+    "machining": "CNC işleme ve sıcak tel kesim",
+    "lathe": "CNC torna",
+    "router": "CNC router",
+    "triple": "Üç kafalı CNC router",
+    "finish": "Ham parçadan bitmiş ürüne",
+    "finishText": "Köpük profilleri sıcak telle kesiyor, rölyefleri ve kalıp modellerini CNC’de işliyoruz. Parçaları ham teslim alabilir veya kalıp, kompozit kaplama, yüzey hazırlığı, boya ve montajı teklife ekleyebilirsiniz. Takım erişimini ve parça ayrımını çiziminizden kontrol ediyoruz.",
+    "concert": {
+      "intro": "Sahneyi çevreleyen kaya dekorunda asıl ihtiyaç, ayrı taşınabilen parçaların sahada tek bir yüzey gibi görünmesiydi.",
+      "detail": "Atölye fotoğraflarında kaya katmanlarının her EPS modülün kenarında nerede bittiği görülüyor. Bu kenarlar sahada yan yana geliyor. Yandan çekilen karede, yüzey derinliğinin ışık altında gölgeyi nasıl değiştirdiğini görebilirsiniz.",
+      "facts": [
+        [
+          "Malzeme",
+          "Biçimlendirilmiş EPS"
+        ],
+        [
+          "Atölye",
+          "Kaya dokusu ve yüzey işlemleri"
+        ],
+        [
+          "Saha",
+          "Taşınabilir modüllerin sahne çevresinde montajı"
+        ]
+      ],
+      "review": "Bölünme çizgilerini ve kaya damarlarını birlikte düşünmek gerekiyordu. Taşımaya uygun bir ek yeri, seyirci açısından bakıldığında da kayanın doğal çizgisine uymalıydı."
+    },
+    "relief": {
+      "intro": "Alçı duvardan öne çıkan yüz profilinin arkasındaki dalgalar, ön plandaki kıvrımlı elemanın çizgisini sürdürüyor.",
+      "detail": "Yakın planda yanağın dış hattını, geniş açıda duvarın tamamını izleyin. Spotlar sığ çizgileri aydınlatırken derin gölge yüzü zeminden ayırıyor. İki açı, kabartma derinliği ile ışık yönü arasındaki ilişkiyi gösteriyor.",
+      "facts": [
+        [
+          "Malzeme",
+          "Alçı"
+        ],
+        [
+          "Biçim",
+          "Yüz profili ve dalga rölyefi"
+        ],
+        [
+          "Yerleşim",
+          "Yönlü aydınlatmalı iç mekân duvarı"
+        ]
+      ],
+      "review": "Benzer bir işte ana bakış noktasını ve aydınlatma yerlerini görünüş çizimine işaretleyin. Küçük bir numuneyle, çizgilerin duvar tamamlanmadan önce nasıl okunacağını değerlendirebiliriz."
+    },
+    "event": {
+      "intro": "FARMASI Boss Trip için deniz temasını masa üzerindeki isimliklerden kutulu sunuma kadar taşıyan bir koleksiyon ürettik.",
+      "detail": "Yelkenlilerde etkinlik grafikleri sabit kalırken her konuğun ismi değişiyor. Dekoratif halkalardaki siyah kayış, dikiş ve halat ayrıntıları kutu açıldığında tek bir kompozisyon oluşturuyor.",
+      "facts": [
+        [
+          "Kişiselleştirme",
+          "İsimli yelkenli masa objeleri"
+        ],
+        [
+          "Detay",
+          "Kayışlı ve halatlı dekoratif halkalar"
+        ],
+        [
+          "Ambalaj",
+          "Markalı sunum kutusu"
+        ]
+      ],
+      "review": "Tekrar siparişinde isim listesini baskı dosyasıyla birlikte gönderin. İlk parçayı kutu içinde inceleyerek yazımı, grafiğin yerini ve kutu içi uyumu birlikte kontrol edebilirsiniz."
+    },
+    "rockPhotos": [
+      "Atölyede köpük kenarları görünen kaya modülleri",
+      "Yüzey işlemi sırasında oyulmuş katmanlar ve kaya dokusu",
+      "Arena ışığında birleşen modüller",
+      "Kayanın derinliğini gösteren yan görünüş",
+      "Sahne ve seyirci alanının genel görünümü",
+      "Konser sırasında biçimlendirilmiş kaya kenarları",
+      "Sahne ışığında yüzeyin yakın planı"
+    ],
+    "projectAlts": [
+      "Atölyede ayrı katmanlarına doku verilmiş dev hamburger maketi",
+      "Kıvrımlı dişleri ve kabartma desenleriyle beyaz fil başı"
+    ],
+    "briefType": "Proje veya üretim yöntemi",
+    "scopeLabel": "Yüzey, saha erişimi ve bütçe",
+    "options": [
+      "Dev maket ve ürün replikası",
+      "Sahne dekoru",
+      "Cam elyaf polyester heykel",
+      "Fuar ve sergi üretimi",
+      "Tematik mekân",
+      "Mimari rölyef",
+      "Maskot ve karakter",
+      "Özel mobilya"
+    ],
+    "events": {
+      "title": "Fuar ve sergi dekoru üretimi",
+      "description": "Ajanslar ve stant firmaları için İstanbul’da sergi objeleri, marka teşhirleri ve modüler stant parçaları üretiyoruz. Paketleme ve kurulumu fuar takvimine göre planlayın."
+    },
+    "themed": {
+      "title": "Müze ve tema parkı dekor üretimi",
+      "description": "Müze ve ziyaretçi merkezleri için yapay kaya, figür ve tematik dekor üretiyoruz. Atölye örneklerini inceleyin ve projenizi İstanbul ekibimizle planlayın."
+    },
+    "printing": {
+      "title": "Büyük format 3D baskı ve parça üretimi",
+      "description": "İstanbul atölyemizde 100 × 100 × 100 cm baskı makinesi dahil 15 yazıcıyla prototip, parçalı baskı ve boyalı teşhir objeleri için teklif alın."
+    },
+    "preview": "Önizleme modunda formu kontrol edebilirsiniz. Talep veya dosya gönderilmez."
+  },
+  "de": {
+    "props": {
+      "title": "XXL-Requisiten für Europa und Großbritannien",
+      "description": "In Istanbul fertigen wir große Produktnachbildungen, Maskottchen und Skulpturen für Markenauftritte, Schaufenster und Veranstaltungen in Europa und Großbritannien.",
+      "alt": "Übergroße Kosmetikflaschen mit geformten Verschlüssen, farbigen Oberflächen und Markengrafiken",
+      "sections": [
+        "Schicken Sie uns ein Produktfoto oder Muster und die gewünschte Höhe. Bei einer großen Flasche prägen der Verschluss und die Position des Etiketts die Wirkung. Markieren Sie die Seiten, die aus der Nähe sichtbar sind.",
+        "Für ein Einzelstück lassen sich ein Schaumstoffkörper und gedruckte Details kombinieren. Bei Serien oder häufiger Nutzung bieten wir die Form und die GFK-Schalen getrennt an. Farbton, Struktur und Fugen stimmen wir vor der Fertigung ab.",
+        "Wie breit ist die engste Tür, wie steht das Objekt und wird es erneut transportiert? Wir können das fertige Objekt, eine wiederverwendbare Verpackung und die Montage getrennt kalkulieren."
+      ]
+    },
+    "scenic": {
+      "title": "Kulissenbau für Konzerte und Tourneen in Europa",
+      "description": "Wir fertigen Bühnenbilder, Tourneekulissen und Kunstfelsen in Istanbul. Bühnenplan, Sichtachsen und Aufbauzeit bestimmen die Aufteilung.",
+      "alt": "Durchgehende Felskulisse rund um die Bühne während eines Konzerts",
+      "sections": [
+        "Eine geschlossene Kulisse kann in Teilen anreisen. Markieren Sie im Bühnenplan Publikumsbereiche, Kameras und Kontaktflächen der Darsteller. Danach planen wir Fugen und Detailgrad.",
+        "Bei der Felskulisse setzen sich die Gesteinsschichten über geformte EPS-Module hinweg fort. An einem Muster unter Bühnenlicht lassen sich Farbton, Tiefe und Schatten beurteilen.",
+        "Für Tourneen brauchen wir die kleinste Ladeöffnung und die Zeit zwischen den Auftritten. Nummerierung, Montagefolge und Verpackung stimmen wir mit Ihnen ab. Klären Sie Befestigungen und Freigaben mit der Bühnentechnik."
+      ]
+    },
+    "glassAlt": "Unbemalte Handskulptur und rotes Flaschenmodell in der Werkstatt",
+    "steps": [
+      "Zeichnung und Maßstab",
+      "Werkstoff und Oberfläche",
+      "Verpackung und Montage"
+    ],
+    "deliveryTitle": "Lieferung aus Istanbul",
+    "delivery": "Für Europa und Großbritannien benötigen wir Postleitzahl, Liefertermin und Angaben zur Entladung. Fertigung, Verpackung, Fracht und Montage lassen sich einzeln ausweisen. Klären Sie vor dem Versand, wer die Einfuhr übernimmt.",
+    "quality": "Vereinbaren Sie Oberflächenmuster, Kontrollmaße, Probemontage und Fotos vor dem Verpacken. Bei vertraulichen Projekten reichen zunächst Eckdaten. Fordern Sie vor der Dateiübergabe eine Vertraulichkeitsvereinbarung an.",
+    "inventory": "3D-Drucker in unserer Werkstatt",
+    "bed": "Druckfläche",
+    "count": "Anzahl",
+    "machining": "CNC-Bearbeitung und Heißdrahtschnitt",
+    "lathe": "CNC-Drehmaschine",
+    "router": "CNC-Fräse",
+    "triple": "Dreikopf-CNC-Fräse",
+    "finish": "Vom Rohteil zum fertigen Objekt",
+    "finishText": "Schaumprofile schneiden wir mit Heißdraht, Reliefs und Urmodelle fräsen wir per CNC. Wir liefern Rohteile oder übernehmen Formenbau, Laminieren, Oberflächenbearbeitung, Lackierung und Montage. Die Zugänglichkeit für Werkzeuge prüfen wir anhand Ihrer Zeichnung.",
+    "concert": {
+      "intro": "Die Felskulisse sollte als zusammenhängende Fläche wirken und sich für den Transport in Teile zerlegen lassen.",
+      "detail": "In der Werkstatt enden die geformten Gesteinsschichten an der Kante jedes EPS-Elements. Auf der Bühne laufen sie über die Fugen hinweg. In der Seitenansicht wird das Schattenspiel auf der fertigen Oberfläche sichtbar.",
+      "facts": [
+        [
+          "Material",
+          "Geformtes EPS"
+        ],
+        [
+          "Werkstatt",
+          "Felsstruktur und Oberflächenbearbeitung"
+        ],
+        [
+          "Vor Ort",
+          "Montage der transportfähigen Module rund um die Bühne"
+        ]
+      ],
+      "review": "Transportfugen und Gesteinszeichnung gehören zusammen. Eine für den Transport sinnvolle Teilung muss auch aus dem Zuschauerraum zum Verlauf der Felsen passen."
+    },
+    "relief": {
+      "intro": "Das modellierte Gesicht ragt aus der Gipswand. Das Wellenmuster führt den Bogen des vorderen Elements fort.",
+      "detail": "Im Detail zeichnet das Licht die Wange nach. Aus der Distanz treten die flachen Wellen und der tiefe Schatten hinter dem Profil hervor. Beide Ansichten zeigen das Zusammenspiel von Licht und Relieftiefe.",
+      "facts": [
+        [
+          "Material",
+          "Gips"
+        ],
+        [
+          "Form",
+          "Gesichtsprofil und Wellenrelief"
+        ],
+        [
+          "Einbauort",
+          "Innenwand mit gerichteter Beleuchtung"
+        ]
+      ],
+      "review": "Markieren Sie für ein ähnliches Projekt die Blickrichtung und die Leuchten in der Ansicht. Ein Muster zeigt, wie die Kanten im Raum wirken."
+    },
+    "event": {
+      "intro": "Für FARMASI Boss Trip verbindet ein maritimes Motiv Tischobjekte, persönliche Erinnerungsstücke und Präsentationsboxen.",
+      "detail": "Die Grafiken auf den Segelbooten bleiben gleich, die Namen wechseln von Gast zu Gast. In der geöffneten Box kommen die schwarzen Riemen, Nähte und Seile der Zierringe gemeinsam zur Geltung.",
+      "facts": [
+        [
+          "Personalisierung",
+          "Segelboote mit Namen"
+        ],
+        [
+          "Details",
+          "Zierringe mit Riemen und Seil"
+        ],
+        [
+          "Verpackung",
+          "Präsentationsbox mit Markengrafik"
+        ]
+      ],
+      "review": "Bei Nachbestellungen erleichtert eine geprüfte Namensliste die Zuordnung. Am ersten verpackten Objekt lassen sich Schreibweise, Position und Passung prüfen."
+    },
+    "rockPhotos": [
+      "Felsmodule mit sichtbaren Schaumkanten in der Werkstatt",
+      "Ausgearbeitete Schichten während der Oberflächenbearbeitung",
+      "Verbundene Module im Arenascheinwerferlicht",
+      "Seitliche Ansicht der Felstiefe",
+      "Bühne und Zuschauerraum im Überblick",
+      "Geformte Felskanten beim Konzert",
+      "Felsstruktur im Bühnenlicht"
+    ],
+    "projectAlts": [
+      "Burger-Modell mit einzeln geformten Schichten in der Werkstatt",
+      "Weißer Elefantenkopf mit Relief und gebogenen Stoßzähnen"
+    ],
+    "briefType": "Projekt oder Fertigungsverfahren",
+    "scopeLabel": "Oberfläche, Zugang und Budget",
+    "options": [
+      "XXL-Requisiten und Produktnachbildungen",
+      "Kulissenbau",
+      "GFK-Skulpturen",
+      "Messe- und Ausstellungsbau",
+      "Themenwelten",
+      "Wandreliefs",
+      "Maskottchen und Figuren",
+      "Möbel nach Maß"
+    ],
+    "events": {
+      "title": "Messe- und Ausstellungsbau für Europa",
+      "description": "Exponate, Markendisplays und modulare Standteile aus Istanbul für Agenturen und Messebauer. Wir planen Verpackung und Aufbau nach Ihrem Messetermin."
+    },
+    "themed": {
+      "title": "Themenwelten für Museen und Freizeitparks",
+      "description": "Kunstfelsen, Figuren und begehbare Kulissen aus Istanbul für Museen und Besucherzentren in Europa. Entdecken Sie Beispiele und planen Sie Ihr Projekt."
+    },
+    "printing": {
+      "title": "Großformatiger 3D-Druck für Europa",
+      "description": "Unsere Werkstatt in Istanbul verfügt über 15 Drucker, darunter eine Maschine mit 100 × 100 × 100 cm Bauraum. Fragen Sie Prototypen und lackierte Modelle an."
+    },
+    "preview": "Vorschau zur Prüfung Ihrer Angaben. Anfragen und Dateien werden nicht versendet."
+  },
+  "fr": {
+    "props": {
+      "title": "Fabrication d’objets géants pour l’Europe",
+      "description": "Dans notre atelier à Istanbul, nous créons répliques de produits, mascottes et sculptures grand format pour vitrines, lancements et événements en Europe et au Royaume-Uni.",
+      "alt": "Flacons de cosmétiques géants avec bouchons sculptés, corps colorés et graphismes de marque",
+      "sections": [
+        "Envoyez une photo ou un échantillon et la hauteur souhaitée. Sur un flacon géant, le profil du bouchon et la position de l’étiquette comptent autant que la silhouette. Précisez les faces visibles de près.",
+        "Pour une pièce unique, on peut associer un volume en mousse et des détails imprimés. Pour une série ou des manipulations fréquentes, nous pouvons chiffrer le moule et les coques en stratifié séparément. Nous validons teinte, texture et joints avant fabrication.",
+        "Précisez le passage le plus étroit, le mode de pose et les réutilisations prévues. L’objet fini, la caisse réutilisable et le montage sur site peuvent faire l’objet de postes distincts."
+      ]
+    },
+    "scenic": {
+      "title": "Fabrication de décors de scène pour l’Europe",
+      "description": "Décors de concert, éléments de tournée et faux rochers réalisés à Istanbul selon le plan de scène, les angles de vue et le temps de montage.",
+      "alt": "Décor rocheux continu autour de la scène pendant un concert",
+      "sections": [
+        "Un décor continu peut voyager en sections. Indiquez sur le plan le public, les caméras et les surfaces en contact avec les artistes. Nous pourrons situer les raccords et ajuster le niveau de détail.",
+        "Sur notre projet de concert, le relief de la roche se poursuit d’un module en PSE à l’autre. Pour un nouveau décor, un échantillon sous la lumière prévue permet de juger relief, ombre et couleur.",
+        "Pour une tournée, précisez la largeur de la porte de déchargement et le délai entre les spectacles. Nous pouvons prévoir le repérage, l’ordre de montage et les protections. Convenez des validations de fixation avec la régie."
+      ]
+    },
+    "glassAlt": "Main sculptée avant peinture et flacon rouge dans l’atelier",
+    "steps": [
+      "Plans et échelle",
+      "Matière et finition",
+      "Emballage et montage"
+    ],
+    "deliveryTitle": "Livraison depuis Istanbul",
+    "delivery": "Pour l’Europe et le Royaume-Uni, indiquez le code postal, la date de livraison et les conditions de déchargement. Nous pouvons distinguer fabrication, emballage, transport et pose. Définissez la prise en charge du dédouanement avant l’expédition.",
+    "quality": "Convenons de l’échantillon de finition et des cotes à vérifier. Vous pouvez demander un montage à blanc et des photos avant emballage. Pour un projet confidentiel, demandez un accord de confidentialité avant de transmettre les fichiers.",
+    "inventory": "Imprimantes 3D de l’atelier",
+    "bed": "Dimensions du plateau",
+    "count": "Quantité",
+    "machining": "Usinage CNC et découpe au fil chaud",
+    "lathe": "Tour CNC",
+    "router": "Fraiseuse CNC",
+    "triple": "Fraiseuse CNC à trois têtes",
+    "finish": "De la pièce brute à l’objet fini",
+    "finishText": "Nous découpons les profils de mousse au fil chaud et usinons reliefs et modèles maîtres sur fraiseuse CNC. Demandez des pièces brutes ou ajoutez moulage, stratification, préparation, peinture et montage. Nous vérifions l’accès des outils sur vos plans.",
+    "concert": {
+      "intro": "Le paysage rocheux devait former une surface continue sur scène tout en voyageant en éléments séparés.",
+      "detail": "En atelier, les strates sculptées s’arrêtent au bord de chaque module en polystyrène expansé. Une fois les éléments réunis, le relief se poursuit le long de la scène. La vue latérale montre les ombres que créent les variations de profondeur.",
+      "facts": [
+        [
+          "Matière",
+          "Polystyrène expansé (PSE)"
+        ],
+        [
+          "Atelier",
+          "Mise en forme et texture de roche"
+        ],
+        [
+          "Sur place",
+          "Assemblage des modules autour de la scène"
+        ]
+      ],
+      "review": "Le découpage pour le transport et les motifs de la roche vont de pair. Vu des gradins, le joint doit suivre la ligne du rocher."
+    },
+    "relief": {
+      "intro": "Un visage de profil émerge du mur en plâtre. Les vagues prolongent la courbe de l’élément au premier plan.",
+      "detail": "En gros plan, la lumière dessine la joue. De loin, les spots soulignent les fines crêtes et une ombre plus marquée détache le visage du fond. Ces vues révèlent l’effet de l’éclairage sur la profondeur du relief.",
+      "facts": [
+        [
+          "Matière",
+          "Plâtre"
+        ],
+        [
+          "Forme",
+          "Profil sculpté et vagues en relief"
+        ],
+        [
+          "Emplacement",
+          "Mur intérieur sous lumière dirigée"
+        ]
+      ],
+      "review": "Pour une commande similaire, reportez les points de vue et les luminaires sur le plan. Un échantillon permet d’évaluer les lignes avant la réalisation du mur."
+    },
+    "event": {
+      "intro": "Pour FARMASI Boss Trip, un même thème nautique relie les objets de table, les souvenirs personnalisés et le coffret.",
+      "detail": "D’un voilier à l’autre, le prénom change et le graphisme reste identique. Les sangles noires, les coutures et la corde de l’anneau décoratif composent la présentation à l’ouverture du coffret.",
+      "facts": [
+        [
+          "Personnalisation",
+          "Voiliers de table nominatifs"
+        ],
+        [
+          "Détails",
+          "Anneaux décoratifs avec sangles et corde"
+        ],
+        [
+          "Emballage",
+          "Coffret aux couleurs de la marque"
+        ]
+      ],
+      "review": "Pour une nouvelle série, joignez la liste des noms au fichier graphique. Une première pièce en coffret permet de vérifier l’orthographe, la position et le calage."
+    },
+    "rockPhotos": [
+      "Modules rocheux aux bords de mousse visibles en atelier",
+      "Strates sculptées en cours de finition",
+      "Éléments réunis sous les lumières de la salle",
+      "Profondeur des reliefs vue de côté",
+      "Vue d’ensemble de la scène et du public",
+      "Bords sculptés pendant le concert",
+      "Texture finale sous la lumière de scène"
+    ],
+    "projectAlts": [
+      "Burger géant en atelier avec des couches texturées séparément",
+      "Tête d’éléphant blanche aux motifs en relief et défenses courbes"
+    ],
+    "briefType": "Projet ou procédé de fabrication",
+    "scopeLabel": "Finition, accès et budget",
+    "options": [
+      "Objets géants et répliques",
+      "Décors de scène",
+      "Sculptures en fibre de verre",
+      "Stands et expositions",
+      "Décors thématiques",
+      "Reliefs muraux",
+      "Mascottes et personnages",
+      "Mobilier sur mesure"
+    ],
+    "events": {
+      "title": "Fabrication pour salons et expositions en Europe",
+      "description": "Objets d’exposition, présentoirs de marque et éléments de stand modulaires réalisés à Istanbul. Planifiez l’emballage, la livraison et le montage pour votre salon."
+    },
+    "themed": {
+      "title": "Décors thématiques pour musées et parcs en Europe",
+      "description": "Faux rochers, personnages et décors immersifs pour musées et sites de loisirs. Découvrez nos réalisations et préparez votre projet avec l’atelier à Istanbul."
+    },
+    "printing": {
+      "title": "Impression 3D grand format pour l’Europe",
+      "description": "Notre atelier à Istanbul dispose de 15 imprimantes, dont une de 100 × 100 × 100 cm. Demandez un devis pour un prototype ou un objet peint en plusieurs parties."
+    },
+    "preview": "Aperçu du formulaire. Vous pouvez vérifier vos informations sans envoyer de demande ni de fichier."
+  },
+  "ru": {
+    "props": {
+      "title": "Гигантский реквизит для Европы и Великобритании",
+      "description": "В Стамбуле мы производим увеличенные копии товаров, скульптуры и маскотов для витрин, презентаций и мероприятий в Европе и Великобритании.",
+      "alt": "Увеличенные флаконы косметики с фигурными крышками и фирменной графикой",
+      "sections": [
+        "Пришлите образец или фотографию товара и желаемую высоту. В крупном масштабе особенно заметны форма крышки и положение этикетки. Укажите, какие стороны будут видны вблизи.",
+        "Для единичного объекта можно сочетать пенополистирол и печатные детали. Для серии рассчитаем отдельно форму и оболочки из стеклопластика. Цвет, фактуру и стыки согласуем заранее.",
+        "Укажите ширину самого узкого прохода, способ установки и планы повторного использования. Изделие, многоразовую упаковку и монтаж можно оценить отдельно."
+      ]
+    },
+    "scenic": {
+      "title": "Сценические декорации для концертов и турне",
+      "description": "Производим в Стамбуле искусственные скалы и декорации для европейских сцен с учётом обзора, плана сцены и времени монтажа.",
+      "alt": "Сплошная скальная декорация вокруг сцены во время концерта",
+      "sections": [
+        "Цельный на вид декор можно перевозить секциями. Отметьте зрителей, камеры и зоны контакта артистов с декорациями. По плану определим стыки и степень детализации.",
+        "На концертной площадке рисунок скалы продолжается на соседних модулях из пенополистирола. На новом проекте образец под сценическим светом поможет оценить цвет и рельеф.",
+        "Для гастролей укажите размеры погрузочного проёма и паузу между выступлениями. Обсудим нумерацию, порядок сборки и упаковку. Согласуйте крепления с технической командой."
+      ]
+    },
+    "glassAlt": "Неокрашенная скульптура кисти руки и красный флакон в мастерской",
+    "steps": [
+      "Чертежи и масштаб",
+      "Материал и отделка",
+      "Упаковка и монтаж"
+    ],
+    "deliveryTitle": "Доставка из Стамбула",
+    "delivery": "Нужны индекс, дата и условия разгрузки. Изготовление, упаковку, перевозку и монтаж можно рассчитать отдельно. Заранее определите, кто отвечает за таможенное оформление.",
+    "quality": "Согласуем образец и контрольные размеры. Можно запросить пробную сборку и фотографии перед упаковкой. Перед передачей конфиденциальных файлов запросите соглашение о неразглашении.",
+    "inventory": "3D-принтеры мастерской",
+    "bed": "Размер стола",
+    "count": "Количество",
+    "machining": "Обработка на ЧПУ и резка горячей струной",
+    "lathe": "Токарный станок с ЧПУ",
+    "router": "Фрезерный станок с ЧПУ",
+    "triple": "Фрезерный станок с тремя головками",
+    "finish": "От заготовки до готового изделия",
+    "finishText": "Режем пенополистирол горячей струной, фрезеруем рельефы и мастер-модели. Можно заказать заготовки или добавить формы, композиты, подготовку поверхности, покраску и сборку. Проверяем доступ инструмента по чертежу.",
+    "concert": {
+      "intro": "Скальный пейзаж вокруг сцены требовалось перевозить отдельными секциями без потери визуальной целостности.",
+      "detail": "В мастерской видно, как слои породы заканчиваются на краях модулей из пенополистирола. На площадке их совместили. Вид сбоку показывает тени на рельефе.",
+      "facts": [
+        [
+          "Материал",
+          "Пенополистирол EPS"
+        ],
+        [
+          "Мастерская",
+          "Формование и фактура камня"
+        ],
+        [
+          "На площадке",
+          "Сборка модулей вокруг сцены"
+        ]
+      ],
+      "review": "Линии разделения связаны с рисунком камня. С точки зрения зрителя стык должен повторять рельеф."
+    },
+    "relief": {
+      "intro": "Из гипсовой стены выступает лицо в профиль. Волны продолжают изгиб переднего элемента.",
+      "detail": "Вблизи виден контур щеки. Издалека свет подчёркивает мелкие гребни, а глубокая тень отделяет лицо от стены.",
+      "facts": [
+        [
+          "Материал",
+          "Гипс"
+        ],
+        [
+          "Форма",
+          "Профиль и волны"
+        ],
+        [
+          "Размещение",
+          "Стена с направленным освещением"
+        ]
+      ],
+      "review": "Для похожей работы отметьте на чертеже светильники и основные точки обзора. На образце можно оценить тени."
+    },
+    "event": {
+      "intro": "В коллекции FARMASI Boss Trip морская тема объединяет оформление стола, именные сувениры и подарочную упаковку.",
+      "detail": "На парусниках меняются имена гостей, графика остаётся общей. В открытой коробке видны чёрные ремни, швы и канат декоративного кольца.",
+      "facts": [
+        [
+          "Персонализация",
+          "Именные парусники"
+        ],
+        [
+          "Детали",
+          "Кольца с ремнями и канатом"
+        ],
+        [
+          "Упаковка",
+          "Фирменная коробка"
+        ]
+      ],
+      "review": "Для новой серии пришлите список имён и макет. На первом изделии в коробке можно проверить написание, положение графики и посадку."
+    },
+    "rockPhotos": [
+      "Модули с открытыми кромками в мастерской",
+      "Слои породы в процессе отделки",
+      "Секции при свете арены",
+      "Глубина скал сбоку",
+      "Сцена и зрительный зал",
+      "Края декораций во время концерта",
+      "Фактура под сценическим светом"
+    ],
+    "projectAlts": [
+      "Макет бургера с рельефными слоями в мастерской",
+      "Белая голова слона с узорами и изогнутыми бивнями"
+    ],
+    "briefType": "Проект или технология",
+    "scopeLabel": "Отделка, доступ и бюджет",
+    "options": [
+      "Гигантский реквизит и копии товаров",
+      "Сценография",
+      "Скульптура из стеклопластика",
+      "Выставочные стенды",
+      "Тематические пространства",
+      "Настенный рельеф",
+      "Маскоты и персонажи",
+      "Мебель на заказ"
+    ],
+    "events": {
+      "title": "Изготовление выставочных конструкций для Европы",
+      "description": "Делаем в Стамбуле экспонаты, дисплеи и модули для стендов. Согласуем упаковку, доставку и монтаж к открытию выставки."
+    },
+    "themed": {
+      "title": "Тематическое оформление музеев и парков Европы",
+      "description": "Скалы, фигуры и иммерсивные декорации для музеев и парков. Изучите примеры и обсудите проект с мастерской в Стамбуле."
+    },
+    "printing": {
+      "title": "Крупноформатная 3D-печать для Европы",
+      "description": "В мастерской в Стамбуле работают 15 принтеров, включая модель с камерой 100 × 100 × 100 см. Закажите расчёт прототипа или окрашенного макета."
+    },
+    "preview": "В режиме просмотра можно проверить данные. Заявка и файлы не отправляются."
+  },
+  "ar": {
+    "props": {
+      "title": "تصنيع مجسمات عملاقة لأوروبا والمملكة المتحدة",
+      "description": "نصنع في إسطنبول نسخاً مكبّرة من المنتجات وشخصيات دعائية ومنحوتات لواجهات العرض وحفلات الإطلاق والفعاليات في أوروبا والمملكة المتحدة.",
+      "alt": "عبوات تجميل مكبّرة بأغطية مشكلة وألوان ورسومات العلامة التجارية",
+      "sections": [
+        "أرسل صورة المنتج أو عينة منه مع الارتفاع المطلوب. يبرز شكل الغطاء وموضع الملصق عند تكبير العبوة. حدّد الجوانب التي يراها الزوار عن قرب.",
+        "يمكن دمج جسم من الرغوة مع تفاصيل مطبوعة لقطعة واحدة. للكميات المتكررة يمكن تسعير القالب وقشور الألياف الزجاجية على حدة. نتفق على اللون والملمس والفواصل مسبقاً.",
+        "حدّد أضيق مدخل وطريقة تثبيت المجسم وما إذا كان سينتقل إلى موقع آخر. يمكن فصل تكلفة المنتج والتغليف القابل لإعادة الاستخدام والتركيب."
+      ]
+    },
+    "scenic": {
+      "title": "تصنيع ديكورات المسارح والجولات في أوروبا",
+      "description": "نصنع في إسطنبول ديكورات الحفلات والصخور الصناعية حسب مخطط المسرح وزوايا الرؤية ومدة التركيب.",
+      "alt": "مشهد صخري متصل حول المسرح أثناء الحفل",
+      "sections": [
+        "يمكن نقل المشهد المتصل على شكل أجزاء. وضّح مواقع الجمهور والكاميرات والأسطح التي سيلامسها الفنانون لنحدد مواضع الفواصل ومستوى التفاصيل.",
+        "في مشروع الحفل امتد ملمس الصخر بين وحدات البوليسترين. وفي مشروع جديد يمكن فحص عينة تحت إضاءة المسرح لتقييم اللون والعمق والظلال.",
+        "للجولات نحتاج إلى أبعاد باب التحميل والفاصل الزمني بين العروض. نخطط لترقيم القطع وتسلسل التركيب وحمايتها ونتفق مع الفريق الفني على مسؤولية اعتماد التثبيت."
+      ]
+    },
+    "glassAlt": "منحوتة يد قبل الطلاء وعبوة حمراء في الورشة",
+    "steps": [
+      "الرسومات والمقياس",
+      "المواد والتشطيب",
+      "التغليف والتركيب"
+    ],
+    "deliveryTitle": "التسليم من إسطنبول",
+    "delivery": "أرسل الرمز البريدي وموعد التسليم وشروط التفريغ. يمكن تسعير التصنيع والتغليف والشحن والتركيب على حدة. اتفق على مسؤولية التخليص الجمركي قبل الشحن.",
+    "quality": "نحدّد عينة التشطيب والأبعاد المطلوب فحصها. يمكنك طلب تركيب تجريبي وصور قبل التغليف. للمشروعات السرية أرسل وصفاً عاماً واطلب اتفاقية سرية قبل مشاركة الملفات.",
+    "inventory": "الطابعات ثلاثية الأبعاد في الورشة",
+    "bed": "أبعاد المنصة",
+    "count": "العدد",
+    "machining": "التشغيل الرقمي والقطع بالسلك الساخن",
+    "lathe": "مخرطة CNC",
+    "router": "ماكينة تفريز CNC",
+    "triple": "ماكينة تفريز بثلاثة رؤوس",
+    "finish": "من القطع الخام إلى المنتج النهائي",
+    "finishText": "نقطع الرغوة بالسلك الساخن ونشغّل النقوش والنماذج بالقواطع الرقمية. يمكنك طلب قطع خام أو إضافة القوالب والمواد المركبة وتجهيز السطح والطلاء والتركيب. نراجع إمكانية وصول الأدوات حسب الرسم.",
+    "concert": {
+      "intro": "تطلب مشهد الصخور المحيط بالمسرح سطحاً متصلاً يمكن نقله على شكل أجزاء منفصلة.",
+      "detail": "تظهر صور الورشة نهايات الطبقات المنحوتة عند حافة كل وحدة. تتصل هذه الحواف في الموقع وتوضح الصورة الجانبية أثر العمق في الظلال.",
+      "facts": [
+        [
+          "المادة",
+          "بوليسترين ممدد EPS"
+        ],
+        [
+          "الورشة",
+          "تشكيل ملمس الصخور وتشطيبه"
+        ],
+        [
+          "الموقع",
+          "تركيب الوحدات حول المسرح"
+        ]
+      ],
+      "review": "ترتبط مواضع الفصل بخطوط الصخر حتى تتبع الوصلات شكل المشهد من مقاعد الجمهور."
+    },
+    "relief": {
+      "intro": "يبرز وجه منحوت من جدار جبسي، وتتابع الأمواج انحناءة العنصر الأمامي.",
+      "detail": "يظهر خط الخد عن قرب. ومن بعيد تبرز الإضاءة التموجات بينما يفصل الظل العميق الوجه عن الجدار.",
+      "facts": [
+        [
+          "المادة",
+          "الجبس"
+        ],
+        [
+          "الشكل",
+          "وجه جانبي وأمواج بارزة"
+        ],
+        [
+          "الموقع",
+          "جدار داخلي بإضاءة موجهة"
+        ]
+      ],
+      "review": "لمشروع مشابه حدّد مواضع الإنارة وزوايا الرؤية على المخطط. تساعد العينة في تقييم الظلال قبل تنفيذ الجدار."
+    },
+    "event": {
+      "intro": "جمع الطابع البحري لمجموعة FARMASI Boss Trip بين زينة المائدة والتذكارات الشخصية وعلبة العرض.",
+      "detail": "تختلف أسماء الضيوف على المراكب الشراعية وتبقى الرسومات موحّدة. تظهر الأحزمة السوداء والخياطة والحبل معاً عند فتح العلبة.",
+      "facts": [
+        [
+          "التخصيص",
+          "مراكب بأسماء الضيوف"
+        ],
+        [
+          "التفاصيل",
+          "حلقات زينة بأحزمة وحبال"
+        ],
+        [
+          "التغليف",
+          "علبة تحمل هوية العلامة"
+        ]
+      ],
+      "review": "للطلبات المتكررة أرسل قائمة الأسماء المعتمدة والتصميم. يمكن فحص الكتابة والموضع وملاءمة العلبة على القطعة الأولى."
+    },
+    "rockPhotos": [
+      "وحدات صخرية بحواف رغوية مكشوفة في الورشة",
+      "طبقات منحوتة أثناء التشطيب",
+      "الوحدات المتصلة تحت إضاءة القاعة",
+      "عمق الصخور من الجانب",
+      "المسرح والجمهور",
+      "حواف الصخور أثناء الحفل",
+      "تفاصيل الملمس تحت الإضاءة"
+    ],
+    "projectAlts": [
+      "مجسم برغر بطبقات مختلفة الملمس في الورشة",
+      "رأس فيل أبيض بنقوش بارزة وأنياب منحنية"
+    ],
+    "briefType": "المشروع أو طريقة التصنيع",
+    "scopeLabel": "التشطيب والمداخل والميزانية",
+    "options": [
+      "مجسمات ونسخ عملاقة",
+      "ديكورات المسرح",
+      "منحوتات فيبرجلاس",
+      "تجهيز المعارض",
+      "البيئات الترفيهية",
+      "نقوش جدارية",
+      "الشخصيات الدعائية",
+      "أثاث حسب الطلب"
+    ],
+    "events": {
+      "title": "تصنيع تجهيزات المعارض لأوروبا",
+      "description": "نصنع في إسطنبول وحدات عرض وعناصر أجنحة معيارية للوكالات ومنفذي المعارض ونخطط للتغليف والتسليم والتركيب."
+    },
+    "themed": {
+      "title": "تصميم وتنفيذ بيئات المتاحف والمتنزهات في أوروبا",
+      "description": "صخور صناعية وشخصيات ومشاهد غامرة للمتاحف ومراكز الزوار. اطّلع على أعمال الورشة وناقش مشروعك مع فريق إسطنبول."
+    },
+    "printing": {
+      "title": "الطباعة ثلاثية الأبعاد كبيرة الحجم لأوروبا",
+      "description": "تضم ورشة إسطنبول 15 طابعة منها طابعة بحجم 100 × 100 × 100 سم. اطلب عرض سعر لنموذج أولي أو مجسم مطلي."
+    },
+    "preview": "هذه معاينة للنموذج. يمكنك التحقق من البيانات دون إرسال الطلب أو الملفات."
+  }
+}
