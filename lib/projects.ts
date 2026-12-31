@@ -1,4 +1,5 @@
 import epoxyAssets from "./epoxy-assets.json";
+import { rockBarGallery, rockBarId } from "./rock-bar";
 
 export type Project = {
   id: string;
@@ -18,6 +19,19 @@ export type Project = {
 // These entries use existing portfolio photographs and supplied project visuals. Do not add dimensions,
 // client names, materials or delivery claims without a verified project record.
 export const projects: Project[] = [
+  {
+    id: rockBarId,
+    title: "Rock-Textured Bar Counter",
+    category: "Architectural decor",
+    image: rockBarGallery[0].src,
+    gallery: rockBarGallery,
+    alt: "Illuminated anthracite bar with a sculpted rock relief on a terrace",
+    description: "A terrace bar with a textured front and lighting beneath the counter.",
+    details: ["Colour and tone studies on the same relief.", "The finished anthracite bar photographed at night."],
+    briefChecklist: ["Dimensions and visible sides", "Finish and lighting references", "Site photographs, location and delivery date"],
+    industries: ["hospitality-architectural-decor"],
+    services: [{ label: "Custom fabrication", href: "/fabrication" }]
+  },
   {
     id: "plaster-wall-relief",
     title: "Sculptural plaster wall relief",

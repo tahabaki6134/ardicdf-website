@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { reliefProjectIds } from "@/lib/i18n/relief-projects";
+import { rockBarId } from "@/lib/rock-bar";
 import { locales, siteOrigin } from "@/lib/i18n/locales";
 import { allPages, pageLocales, pagePath, languageAlternates, type Page } from "@/lib/i18n/routes";
 
 function lastModified({ kind, id }: Page, locale: string) {
+  if (kind === "works" || kind === "gallery" || (kind === "project" && id === rockBarId) ||
+      (kind === "industry" && id === "hospitality-architectural-decor")) return "2026-12-31";
   if (kind === "contact" ||
       (["tr", "en"].includes(locale) && (["planning", "about", "workshop"].includes(kind) || (kind === "method" && ["glass", "carbon", "wood"].includes(id!)))) ||
       (locale === "en" && ((kind === "industry" && id === "hospitality-architectural-decor") || (kind === "method" && id === "glass"))) ||
@@ -11,8 +14,7 @@ function lastModified({ kind, id }: Page, locale: string) {
         (kind === "industry" && id === "hospitality-architectural-decor") ||
         (kind === "project" && ["decorative-entrance-arch", "classical-decorative-columns"].includes(id!)) ||
         (kind === "method" && id === "carbon")))) return "2026-12-21";
-  if (["home", "planning", "works", "contact", "industries", "industry"].includes(kind)) return "2026-12-17";
-  if (kind === "gallery") return "2026-12-14";
+  if (["home", "planning", "contact", "industries", "industry"].includes(kind)) return "2026-12-17";
   if (kind === "service" || kind === "services" || (kind === "method" && id === "glass")) return "2026-12-08";
   if ((kind === "project" && reliefProjectIds.some(project => project === id)) ||
       (kind === "method" && id === "foam")) return "2026-12-03";

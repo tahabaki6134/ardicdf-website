@@ -184,3 +184,11 @@ body:has(.selection-bar, #brief:focus-within, #mobile-navigation) .quick-contact
   body:has(input:focus, select:focus, textarea:focus) .quick-contact { display:none; }
 }
 @media print { .quick-contact { display:none; } }
+
+/* Give the first project photograph room above the fold. */
+.page-shell:has(.project-opening) { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
+body:has(.project-opening) .quick-contact {
+  position: static;
+  width: fit-content;
+  margin: 0 auto 2rem;
+}

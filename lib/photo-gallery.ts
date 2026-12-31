@@ -11,12 +11,13 @@ import collections from "./i18n/messages/collections.json";
 import { pagePath } from "./i18n/routes";
 import { projectEnquiryPath } from "./i18n/navigation";
 import { reliefProjectIds } from "./i18n/relief-projects";
+import { rockBarId } from "./rock-bar";
 
 export type GalleryImage = { src: string; title: string; concept: boolean; category?: string; href?: string; enquiryHref?: string };
 
 const subjectsBySource: Record<string, string> = Object.fromEntries(
   Object.entries({
-    architecture: [...reliefProjectIds, "sculptural-reception-interior", "classical-decorative-columns", "decorative-entrance-arch", "historical-thematic-environments", "hospitality-architectural-decor"],
+    architecture: [rockBarId, ...reliefProjectIds, "sculptural-reception-interior", "classical-decorative-columns", "decorative-entrance-arch", "historical-thematic-environments", "hospitality-architectural-decor"],
     scenic: ["astronaut-monkey-mascot", showcase[0].id, "ornamental-elephant-sculpture", "artificial-rock-organic-forms", "safari-experiences", "sculptures-characters", "events-exhibitions", "museums-themed-attractions", "film-television"],
     brand: ["farmasi-boss-trip", "cosmetic-bottle-display-props", "giant-burger-display-prop", "commercial-brand-installations", "retail-brand-activations"],
     workshop: ["cnc-manufacturing-processes", "molds-composite-production", "prototypes-display-models"]

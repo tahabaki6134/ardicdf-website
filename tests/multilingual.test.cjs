@@ -108,7 +108,7 @@ test('canonical URLs and reciprocal language alternates resolve to equivalent pa
     assert.equal(meta.alternates.languages['x-default'],siteOrigin+pagePath('en',page));
     assert.ok(meta.title&&meta.description);
   }
-  assert.equal(urls.size,288);
+  assert.equal(urls.size,294);
   for(const m of manufacturingMethods) {
     assert.equal(pagePath('tr',{kind:'method',id:m.id}),'/tr'+methodPath(m,'tr'));
     assert.equal(pagePath('en',{kind:'method',id:m.id}),'/en'+methodPath(m,'en'));
@@ -156,7 +156,7 @@ test('sitemap URLs are final and indexable; utility pages retain readable noinde
   const robots=require('../app/robots.ts').default;
   process.env.VERCEL_ENV='production';
   const entries=sitemap();
-  assert.equal(entries.length,282);
+  assert.equal(entries.length,288);
   const urls=new Set(entries.map(entry=>entry.url));
   assert.equal(urls.size,entries.length);
   for(const entry of entries) {
@@ -312,6 +312,42 @@ test('new collections preserve localized enquiry context and include all supplie
     }
   }
   for(let i=1;i<=4;i++)for(const extension of ['mp4','webp'])assert.ok(fs.existsSync(path.join(root,`public/works/astronaut-monkey-mascot/detail-${i}.${extension}`)));
+});
+
+test('rock bar has eight finish studies and six installation photographs in all languages', async () => {
+  const id = 'rock-textured-bar-counter';
+  const project = getProject(id);
+  const { galleryImages } = require('../lib/photo-gallery.ts');
+  const { parseSelectedProjects } = require('../lib/projects.ts');
+  const images = project.gallery.map(item => item.src);
+  assert.deepEqual(parseSelectedProjects(id), [id]);
+  assert.equal(new Set(images).size, 14);
+  assert.equal(project.image, images[0]);
+  for (const src of images) assert.ok(fs.existsSync(path.join(root, 'public', src)), src);
+  const xml = await require('../app/portfolio-images.xml/route.ts').GET().text();
+  for (const locale of locales) {
+    const page = { kind: 'project', id };
+    const href = pagePath(locale, page);
+    const copy = localizedContent(locale).projects[id];
+    assert.deepEqual(parsePublicPath(href).page, page);
+    assert.equal(pageMetadata(locale, page).openGraph.images[0].url, siteOrigin + project.image);
+    assert.equal(copy.gallery.length, 14);
+    assert.equal(copy.briefChecklist.length, 3);
+    assert.equal(copy.details.length, 2);
+    assert.deepEqual(copy.galleryGroups.map(g => [g.id, g.count]), [['studies', 8], ['final', 6]]);
+    for (const group of copy.galleryGroups) {
+      const groupImages = images.slice(group.start, group.start + group.count);
+      assert.equal(groupImages.length, group.count);
+      assert.ok(groupImages.every(src => src.includes(group.id === 'final' ? '/final-' : '/study-')));
+      assert.ok(group.title && copy.gallery.slice(group.start, group.start + group.count)
+        .every(photo => photo.caption && photo.alt.includes(group.title)));
+    }
+    const items = galleryImages(locale).filter(item => item.href === href);
+    assert.deepEqual(items.map(item => item.src), images);
+    assert.ok(items.every(item => item.category === 'architecture' && item.enquiryHref.includes(id)));
+    const entry = xml.split('<url><loc>' + siteOrigin + href + '</loc>')[1].split('</url>')[0];
+    assert.ok(images.every(src => entry.includes('<image:loc>' + siteOrigin + src + '</image:loc>')));
+  }
 });
 
 test('gallery topics cover the published catalogue and its image sitemap in every language', async () => {
